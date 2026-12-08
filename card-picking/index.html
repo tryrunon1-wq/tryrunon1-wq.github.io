@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>내 신용카드, 손해보고 있진 않을까? | 카드 피킹률·할부 비교기</title>
+<title>내 신용카드, 손해보고 있진 않을까? | 카드 피킹률 점검기</title>
 <meta name="description" content="내가 가진 신용카드, 너무 많지 않을까? 카드별 월 소비금액, 연회비, 혜택(할인·적립) 비율을 직접 입력해 실질 피킹률과 연회비 본전 기준액, 정리 추천 카드를 한눈에 확인하세요.">
 <meta name="keywords" content="신용카드 피킹률 계산기, 카드 피킹율, 카드 정리, 연회비 본전 계산, 신용카드 개수 점검">
 <meta property="og:type" content="website">
@@ -276,26 +276,23 @@
 <body>
 <div class="wrap">
   <nav class="nav">
-    <a href="../">🏠 전·월세 실질 주거비 계산기</a>
-    <a href="./" class="active">💳 카드 피킹률·할부 비교기</a>
-    <a href="../card-vs-cash/">⚖️ 카드·현금가 비교기</a>
+    <a href="../">🏠 월세·반전세·전세 뭐가 더 이득일까?</a>
+    <a href="./" class="active">💳 내 신용카드, 손해보고 있진 않을까?</a>
+    <a href="../card-vs-cash/">⚖️ 현금 주면 깎아준다고? 진짜 이득일까?</a>
+    <a href="../installment-vs-lump/">🛒 일시불 vs 할부, 뭐가 더 이득일까?</a>
   </nav>
 
   <header>
     <div>
       <h1>내 신용카드, 손해보고 있진 않을까?</h1>
-      <p>카드별 피킹률 점검부터 큰 결제 일시불 vs 할부 손익까지 한 번에 비교해요</p>
+      <p>카드별 소비금액·연회비·혜택 비율을 넣고 실질 피킹률과 정리할 카드를 확인해요</p>
     </div>
     <div class="btn-row" id="pickingActions">
-      <button class="btn" id="resetBtn" type="button">예시 불러오기</button>
+      <button class="btn" id="saveCardsBtn" type="button">💾 내 카드 저장</button>
+      <button class="btn" id="resetBtn" type="button">초기화</button>
       <button class="btn primary" id="addBtn" type="button">+ 카드 추가</button>
     </div>
   </header>
-
-  <div class="tabs" role="tablist">
-    <button class="tab-btn active" type="button" data-tab="picking">💳 카드 피킹률 점검</button>
-    <button class="tab-btn" type="button" data-tab="installment">🛒 일시불 vs 할부 비교</button>
-  </div>
 
   <div class="panel active" id="panel-picking">
 
@@ -353,68 +350,6 @@
     <div class="card-title">📊 카드별 실질 피킹률 비교 <span class="sub">3% 이상 알짜 · 1% 미만 정리 검토</span></div>
     <div class="bars" id="barsBox"></div>
   </div>
-  </div>
-
-  <!-- Tab 2: Lump-sum vs Installment -->
-  <div class="panel" id="panel-installment">
-    <div class="diag" id="instDiagBox">
-      <div class="diag-title" id="instDiagTitle">계산 중...</div>
-      <div class="diag-sub" id="instDiagSub"></div>
-    </div>
-
-    <div class="inst-grid">
-      <div class="card">
-        <div class="card-title">🛒 결제 · 할부 조건</div>
-        <div class="field-g">
-          <label for="iAmount">결제 금액 (만원)</label>
-          <input id="iAmount" type="number" min="1" step="10" value="200">
-        </div>
-        <div class="row-2">
-          <div class="field-g">
-            <label for="iCashback">일시불 캐시백 (%)</label>
-            <input id="iCashback" type="number" min="0" max="30" step="0.1" value="2.0">
-          </div>
-          <div class="field-g">
-            <label for="iMonths">할부 개월 수</label>
-            <input id="iMonths" type="number" min="2" max="36" step="1" value="6">
-          </div>
-        </div>
-        <div class="field-g">
-          <label for="iType">할부 유형</label>
-          <select id="iType">
-            <option value="free">무이자 할부 (0%)</option>
-            <option value="paid">유이자 할부 (금리 입력)</option>
-          </select>
-        </div>
-        <div class="row-2">
-          <div class="field-g" id="iRateWrap" style="display:none;">
-            <label for="iRate">할부 금리 (연 %)</label>
-            <input id="iRate" type="number" min="0" max="25" step="0.1" value="14.5">
-          </div>
-          <div class="field-g">
-            <label for="iOpp">내 돈 기회비용 (연 %)</label>
-            <input id="iOpp" type="number" min="0" max="20" step="0.1" value="3.5">
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📊 일시불 vs 할부 실질 비용 비교 <span class="sub">단위: 만원</span></div>
-        <div class="table-wrap">
-          <table style="min-width:0;">
-            <thead>
-              <tr>
-                <th>항목</th>
-                <th>일시불</th>
-                <th>할부</th>
-              </tr>
-            </thead>
-            <tbody id="instTableBody"></tbody>
-          </table>
-        </div>
-        <div class="diag-sub" id="instBreakeven" style="margin-top:12px;padding:10px 12px;background:var(--surface-2);border-radius:10px;"></div>
-      </div>
-    </div>
   </div>
 
   <article class="guide">
@@ -610,90 +545,16 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   renderStats();
 });
 
+document.getElementById('saveCardsBtn').addEventListener('click', () => {
+  saveCards();
+  const btn = document.getElementById('saveCardsBtn');
+  btn.textContent = '✓ 저장됨';
+  setTimeout(() => { btn.textContent = '💾 내 카드 저장'; }, 1800);
+});
+
 loadCards();
 renderEditors();
 renderStats();
-
-// Tabs
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    const tab = btn.dataset.tab;
-    document.getElementById('panel-' + tab).classList.add('active');
-    document.getElementById('pickingActions').style.display = tab === 'picking' ? 'flex' : 'none';
-  });
-});
-
-// Tab 2: Installment vs Lump-sum
-const INST_KEYS = ['iAmount','iCashback','iMonths','iType','iRate','iOpp'];
-function loadInst() {
-  INST_KEYS.forEach(k => {
-    const s = localStorage.getItem('pub_inst_' + k);
-    if (s !== null) document.getElementById(k).value = s;
-  });
-}
-function calcInst() {
-  const amt = Math.max(0, parseFloat(document.getElementById('iAmount').value) || 0);
-  const cbRate = Math.max(0, parseFloat(document.getElementById('iCashback').value) || 0) / 100;
-  const months = Math.max(2, Math.round(parseFloat(document.getElementById('iMonths').value) || 2));
-  const type = document.getElementById('iType').value;
-  const instRate = type === 'paid' ? Math.max(0, parseFloat(document.getElementById('iRate').value) || 0) / 100 : 0;
-  const oppRate = Math.max(0, parseFloat(document.getElementById('iOpp').value) || 0) / 100;
-
-  document.getElementById('iRateWrap').style.display = type === 'paid' ? 'block' : 'none';
-
-  const cbGain = amt * cbRate;
-  const lumpNet = amt - cbGain;
-
-  const instInterest = amt * (instRate / 12) * ((months + 1) / 2);
-  const oppGain = amt * (oppRate / 12) * ((months + 1) / 2);
-  const instNet = amt + instInterest - oppGain;
-  const monthPay = (amt + instInterest) / months;
-
-  const diff = instNet - lumpNet; // +면 일시불 유리
-  const dBox = document.getElementById('instDiagBox');
-  const dTitle = document.getElementById('instDiagTitle');
-  const dSub = document.getElementById('instDiagSub');
-  dBox.classList.remove('warn', 'danger');
-
-  if (Math.abs(diff) < 0.05) {
-    dTitle.textContent = '일시불과 할부 실질 비용이 거의 같아요';
-    dSub.textContent = `두 방식의 차이가 500원 미만이에요.`;
-  } else if (diff > 0) {
-    dTitle.textContent = `일시불이 약 ${fmt(diff, 2)}만원 더 이득이에요`;
-    dSub.textContent = `일시불 캐시백(${fmt(cbGain, 2)}만)이 할부 기간 기회비용 수익(${fmt(oppGain, 2)}만)${instInterest > 0 ? ' − 이자(' + fmt(instInterest, 2) + '만)' : ''}보다 커요.`;
-  } else {
-    dBox.classList.add('warn');
-    dTitle.textContent = `${months}개월 ${type === 'free' ? '무이자 ' : ''}할부가 약 ${fmt(-diff, 2)}만원 더 이득이에요`;
-    dSub.textContent = `할부 기간 동안 남은 돈을 굴린 수익(${fmt(oppGain, 2)}만)이 일시불 캐시백(${fmt(cbGain, 2)}만)보다 커요.`;
-  }
-
-  document.getElementById('instTableBody').innerHTML = `
-    <tr><td>원금 결제</td><td class="mono">${fmt(amt, 1)}만</td><td class="mono">${fmt(amt, 1)}만 (월 ${fmt(monthPay, 1)}만)</td></tr>
-    <tr><td>일시불 캐시백 혜택</td><td class="mono" style="color:var(--good)">-${fmt(cbGain, 2)}만</td><td class="mono">0만</td></tr>
-    <tr><td>할부 이자 부담</td><td class="mono">0만</td><td class="mono" style="color:${instInterest > 0 ? 'var(--bad)' : 'var(--muted)'}">+${fmt(instInterest, 2)}만</td></tr>
-    <tr><td>여유자금 기회수익</td><td class="mono">0만</td><td class="mono" style="color:var(--good)">-${fmt(oppGain, 2)}만</td></tr>
-    <tr style="font-weight:700;"><td>실질 총 부담액</td><td class="mono">${fmt(lumpNet, 2)}만</td><td class="mono">${fmt(instNet, 2)}만</td></tr>
-  `;
-
-  const beCbPct = amt > 0 ? Math.max(0, ((oppGain - instInterest) / amt) * 100) : 0;
-  document.getElementById('instBreakeven').innerHTML = beCbPct > 0
-    ? `⚖️ <b>손익분기 기준</b>: 일시불 캐시백이 <b>${beCbPct.toFixed(2)}%</b> 이상이면 일시불이 유리하고, 그 미만이면 ${months}개월 할부가 유리해요.`
-    : `⚖️ <b>손익분기 기준</b>: 유이자 할부 이자가 기회수익보다 커서, 캐시백이 0%여도 일시불이 유리해요.`;
-}
-
-INST_KEYS.forEach(k => {
-  const el = document.getElementById(k);
-  const evt = el.tagName === 'SELECT' ? 'change' : 'input';
-  el.addEventListener(evt, () => {
-    localStorage.setItem('pub_inst_' + k, el.value);
-    calcInst();
-  });
-});
-loadInst();
-calcInst();
 </script>
 </body>
 </html>
