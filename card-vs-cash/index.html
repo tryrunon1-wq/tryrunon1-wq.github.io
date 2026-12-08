@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현금 주면 깎아준다고? 진짜 이득일까? | 연말정산까지 고려해서 카드·현금가 비교하기</title>
+<meta name="description" content="현금으로 주면 깎아준다는 말, 진짜 이득일까? 신용카드 캐시백, 체크카드·현금영수증 소득공제, 영수증 없는 현금할인가를 내 연봉과 한계세율로 계산해 실질 지출이 가장 적은 결제법과 흥정 기준 할인율을 알려드려요.">
+<meta name="keywords" content="현금 할인가 계산기, 카드 현금가 비교, 현금영수증 소득공제, 신용카드 소득공제, 체크카드 공제율, 연말정산 카드 공제, 현금 결제 이득, 카드 캐시백 비교">
+<meta property="og:type" content="website">
+<meta property="og:title" content="현금 주면 깎아준다고? 진짜 이득일까? (카드·현금가 연말정산 비교)">
+<meta property="og:description" content="카드 캐시백 vs 체크카드·현금영수증 공제 vs 영수증 없는 현금 할인가. 내 연봉 기준으로 실제로 가장 싼 결제법과 흥정 기준선을 한 번에 계산해요.">
+<meta property="og:url" content="https://tryrunon1-wq.github.io/card-vs-cash/">
+<meta property="og:site_name" content="전·월세·카드 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="현금 주면 깎아준다고? 진짜 이득일까?">
+<meta name="twitter:description" content="카드 혜택과 연말정산 환급까지 넣어서 계산한 카드·현금가 비교기">
+<link rel="canonical" href="https://tryrunon1-wq.github.io/card-vs-cash/">
+<meta name="google-adsense-account" content="ca-pub-3141919151350575">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3141919151350575" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "카드·현금가 실질 지출 비교기",
+  "url": "https://tryrunon1-wq.github.io/card-vs-cash/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "신용카드 캐시백, 체크카드·현금영수증 소득공제, 영수증 없는 현금 할인가를 연봉별 한계세율까지 반영해 실질 지출로 비교하는 계산기",
+  "inLanguage": "ko"
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eff1f5;
+    --border: #dfe3eb;
+    --text: #141820;
+    --muted: #647082;
+    --card-c: #2563eb;
+    --card-bg: #eff6ff;
+    --rec-c: #7c3aed;
+    --rec-bg: #f5f3ff;
+    --cash-c: #059669;
+    --cash-bg: #ecfdf5;
+    --accent: #141820;
+    --radius: 14px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1217;
+      --surface: #171b22;
+      --surface-2: #202631;
+      --border: #2c3442;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --card-c: #60a5fa;
+      --card-bg: #172554;
+      --rec-c: #a78bfa;
+      --rec-bg: #2e1065;
+      --cash-c: #34d399;
+      --cash-bg: #064e3b;
+      --accent: #f1f5f9;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 18px 16px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .site-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; font-size: 12.5px; }
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .site-nav a.active { color: var(--text); font-weight: 700; border-color: var(--accent); }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  .verdict {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-left: 5px solid var(--card-c);
+  }
+  .verdict.is-rec { border-left-color: var(--rec-c); }
+  .verdict.is-cash { border-left-color: var(--cash-c); }
+  .verdict-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .verdict-title .c { color: var(--card-c); }
+  .verdict-title .r { color: var(--rec-c); }
+  .verdict-title .m { color: var(--cash-c); }
+  .verdict-sub { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .breakeven {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  .layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 820px) { .layout { grid-template-columns: 350px minmax(0, 1fr); align-items: start; } }
+  .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-title span.sub { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .row-2:last-child { margin-bottom: 0; }
+  .f label { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .iw { position: relative; display: flex; align-items: center; }
+  .iw input {
+    width: 100%;
+    padding: 8px 34px 8px 10px;
+    font-size: 14px;
+    font-family: var(--mono);
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+  }
+  .iw input:focus { border-color: var(--accent); }
+  .iw span { position: absolute; right: 10px; font-size: 11px; color: var(--muted); pointer-events: none; }
+
+  .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 520px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+  .kpi { border-radius: 12px; padding: 12px 13px; border: 1px solid var(--border); position: relative; }
+  .kpi.c { background: var(--card-bg); }
+  .kpi.r { background: var(--rec-bg); }
+  .kpi.m { background: var(--cash-bg); }
+  .kpi.c.win { box-shadow: 0 0 0 2px var(--card-c); }
+  .kpi.r.win { box-shadow: 0 0 0 2px var(--rec-c); }
+  .kpi.m.win { box-shadow: 0 0 0 2px var(--cash-c); }
+  .kpi-l { font-size: 12px; font-weight: 700; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .kpi.c .kpi-l { color: var(--card-c); }
+  .kpi.r .kpi-l { color: var(--rec-c); }
+  .kpi.m .kpi-l { color: var(--cash-c); }
+  .win-tag { font-size: 10px; padding: 2px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .kpi-v { font-size: 17px; font-weight: 800; }
+  .kpi-s { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .meter-bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .meter-fill { height: 100%; border-radius: 999px; background: var(--rec-c); transition: width 0.2s; }
+  .meter-note { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 5px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child { text-align: left; color: var(--muted); }
+  th { font-size: 11px; font-weight: 700; }
+  tr.total td { font-weight: 700; color: var(--text); border-bottom: none; padding-top: 10px; }
+  .note-box {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .note-box b { color: var(--text); }
+
+  /* Guide / SEO Article Section */
+  .guide {
+    margin-top: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+  }
+  .guide h2 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+  .guide h3 { font-size: 14.5px; font-weight: 700; margin: 18px 0 6px; color: var(--text); }
+  .guide p, .guide li { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .guide ul { padding-left: 18px; margin-top: 4px; }
+  .guide strong { color: var(--text); }
+  footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav">
+    <a href="../">🏠 전·월세 실질 주거비 계산기</a>
+    <a href="../card-picking/">💳 카드 피킹률·할부 비교기</a>
+    <a href="./" class="active">⚖️ 카드·현금가 비교기</a>
+  </nav>
+
+  <header>
+    <div>
+      <h1>현금 주면 깎아준다고? 진짜 이득일까?</h1>
+      <p>연말정산까지 고려해서 신용카드 · 체크·현금영수증 · 현금할인가를 한 번에 비교해요</p>
+    </div>
+    <span class="badge">2026 연말정산 기준</span>
+  </header>
+
+  <div class="verdict" id="verdictBox">
+    <div class="verdict-title" id="verdictTitle">계산 중...</div>
+    <div class="verdict-sub" id="verdictSub"></div>
+    <div class="breakeven" id="breakevenBox"></div>
+  </div>
+
+  <div class="layout">
+    <div class="col">
+      <div class="card">
+        <div class="card-title">✏️ 매장 제시가 · 내 연봉 <span class="sub">입력 즉시 계산</span></div>
+        <div class="row-2">
+          <div class="f">
+            <label for="regPrice">정가 (카드·현금영수증)</label>
+            <div class="iw"><input id="regPrice" type="number" min="1" step="5" value="100"><span>만원</span></div>
+          </div>
+          <div class="f">
+            <label for="cashPrice">현금 할인가 (영수증 X)</label>
+            <div class="iw"><input id="cashPrice" type="number" min="0" step="1" value="95"><span>만원</span></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label for="salary">내 연봉 (총급여)</label>
+            <div class="iw"><input id="salary" type="number" min="0" step="100" value="4000"><span>만원</span></div>
+          </div>
+          <div class="f">
+            <label for="spentSoFar">올해 누적 소비액</label>
+            <div class="iw"><input id="spentSoFar" type="number" min="0" step="100" value="1200"><span>만원</span></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label for="cardRate">신용카드 혜택률</label>
+            <div class="iw"><input id="cardRate" type="number" min="0" max="20" step="0.1" value="2.0"><span>%</span></div>
+          </div>
+          <div class="f">
+            <label for="checkRate">체크카드 혜택률</label>
+            <div class="iw"><input id="checkRate" type="number" min="0" max="20" step="0.1" value="0.5"><span>%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📏 내 연말정산 공제 구간 <span class="sub" id="bracketBadge">-</span></div>
+        <div class="meter-bar"><div class="meter-fill" id="threshFill" style="width:0%"></div></div>
+        <div class="meter-note" id="threshNote"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="kpi-grid">
+        <div class="kpi c" id="kpiCard">
+          <div class="kpi-l">💳 카드 정가 <span class="win-tag" id="tagCard" style="display:none">1등</span></div>
+          <div class="kpi-v mono" id="kCardNet">-</div>
+          <div class="kpi-s" id="kCardSub">-</div>
+        </div>
+        <div class="kpi r" id="kpiRec">
+          <div class="kpi-l">🧾 체크·현금영수증 <span class="win-tag" id="tagRec" style="display:none">1등</span></div>
+          <div class="kpi-v mono" id="kRecNet">-</div>
+          <div class="kpi-s" id="kRecSub">-</div>
+        </div>
+        <div class="kpi m" id="kpiCash">
+          <div class="kpi-l">💵 현금할인(미발행) <span class="win-tag" id="tagCash" style="display:none">1등</span></div>
+          <div class="kpi-v mono" id="kCashNet">-</div>
+          <div class="kpi-s" id="kCashSub">-</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 3가지 선택지 실질 지출 비교 <span class="sub">단위: 만원</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th style="color:var(--card-c)">신용카드</th>
+              <th style="color:var(--rec-c)">체크·현금영수증</th>
+              <th style="color:var(--cash-c)">현금할인가</th>
+            </tr>
+          </thead>
+          <tbody id="compBody"></tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <b>판정 기준 (2026 세법)</b><br>
+        • <b>연봉 25% 미만</b>: 연말정산 공제 0원 → 카드 캐시백 vs 현금 할인가만 비교!<br>
+        • <b>연봉 25% 초과</b>: 카드 정가는 <b>15%</b>, 현금영수증(체크카드)은 <b>30%</b> 소득공제에 내 한계세율(6.6~41.8%)만큼 환급돼요. 영수증 없는 현금가는 환급이 0원입니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO & AdSense Guide Content -->
+  <article class="guide">
+    <h2>현금 할인가 vs 카드 결제, 왜 연말정산까지 따져야 할까요?</h2>
+    <p>결제대 앞에서 "현금으로 주시면 얼마 빼드릴게요"라는 말을 들으면 순간적으로 이득처럼 느껴집니다. 하지만 카드로 긁을 때 돌아오는 캐시백과 연말정산 소득공제 환급까지 더하면, 얼핏 커 보이는 현금 할인이 실제로는 손해인 경우가 꽤 많습니다. 이 계산기는 세 가지 선택지를 <strong>실질 지출</strong>로 환산해 1등을 알려주고, 사장님이 몇 % 이상 깎아줘야 현금가가 이기는지 흥정 기준선까지 계산합니다.</p>
+
+    <h3>1. 2026년 신용카드·체크카드 소득공제 구조</h3>
+    <ul>
+      <li><strong>공제 시작선</strong>: 총급여의 <strong>25%</strong>를 넘게 쓴 금액부터 공제 대상이 됩니다. 연봉 4,000만 원이면 1,000만 원까지는 아무리 써도 공제가 0원입니다.</li>
+      <li><strong>공제율</strong>: 신용카드 <strong>15%</strong>, 체크카드·현금영수증 <strong>30%</strong>. 같은 돈을 써도 체크카드·현금영수증이 두 배로 인정됩니다.</li>
+      <li><strong>공제 한도</strong>: 총급여 7,000만 원 이하면 연 300만 원, 7,000만 원 초과면 연 250만 원입니다.</li>
+    </ul>
+
+    <h3>2. 공제액은 '환급액'이 아닙니다</h3>
+    <p>소득공제는 세금을 매기는 기준 금액을 줄여주는 방식이라, 실제로 돌려받는 돈은 <strong>공제액 × 내 한계세율</strong>입니다. 한계세율은 과세표준에 따라 6.6%부터 41.8%까지 달라지므로, 연봉이 높을수록 카드·현금영수증 결제의 환급 이득이 커집니다. 반대로 소득이 적어 공제 문턱(총급여 25%)을 넘기지 못한다면 연말정산 이득은 0원이고, 카드 캐시백과 현금 할인가만 비교하면 됩니다.</p>
+
+    <h3>3. 영수증 없는 현금 결제의 진짜 비용</h3>
+    <p>현금 할인을 받고 영수증을 발행하지 않으면 소득공제 자료가 남지 않아 환급은 0원이 됩니다. 즉 현금가의 이득은 <strong>즉시 할인액 하나뿐</strong>이고, 카드 쪽은 <strong>캐시백 + 소득공제 환급</strong>을 합쳐 비교해야 합니다. 계산기 아래의 <strong>흥정 기준선</strong>은 이 둘을 같게 만드는 할인 금액·할인율을 보여주니, 그보다 더 깎아줄 때만 현금가를 고르면 됩니다.</p>
+
+    <h3>4. 실질 지출 계산 공식</h3>
+    <p>실질 지출 = <strong>결제 금액 − 카드 혜택(캐시백·적립) − 연말정산 환급</strong>입니다. 여기에 카드 연회비나 할부 수수료가 붙으면 실제 이득은 더 줄어들 수 있으니, 큰 지출일수록 카드 혜택률을 실제 조건(전월 실적, 할인 한도)에 맞춰 넣어 보세요.</p>
+  </article>
+
+  <footer>
+    <span>본 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 개인별 세무·금융 조건 및 카드사 약관에 따라 실제 결과와 다를 수 있습니다. 정확한 확인은 국세청 홈택스 및 해당 금융기관 안내를 참고하시기 바랍니다. 영수증 없는 현금 결제는 소득공제 자료가 남지 않는다는 점을 감안해 판단하세요.</span>
+    <span><a href="../privacy.html">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<script>
+const KEYS = ['regPrice','cashPrice','salary','spentSoFar','cardRate','checkRate'];
+
+function loadState() {
+  KEYS.forEach(k => {
+    const el = document.getElementById(k);
+    const v = localStorage.getItem('cvc3_' + k);
+    if (v !== null) el.value = v;
+  });
+}
+function saveKey(k) {
+  localStorage.setItem('cvc3_' + k, document.getElementById(k).value);
+}
+
+function getMarginalRate(s) {
+  let empDed = 0;
+  if (s <= 500) empDed = s * 0.7;
+  else if (s <= 1500) empDed = 350 + (s - 500) * 0.4;
+  else if (s <= 4500) empDed = 750 + (s - 1500) * 0.15;
+  else if (s <= 10000) empDed = 1200 + (s - 4500) * 0.05;
+  else empDed = Math.min(2000, 1475 + (s - 10000) * 0.02);
+
+  const taxBase = Math.max(0, s - empDed - s * 0.085 - 150);
+  if (taxBase > 15000) return 0.418;
+  if (taxBase > 8800) return 0.385;
+  if (taxBase > 5000) return 0.264;
+  if (taxBase > 1400) return 0.165;
+  return 0.066;
+}
+
+function fmt(n, d = 2) {
+  const f = Math.pow(10, d);
+  return (Math.round(n * f) / f).toLocaleString('ko-KR', { maximumFractionDigits: d });
+}
+
+function calc() {
+  const regP = Math.max(0, parseFloat(document.getElementById('regPrice').value) || 0);
+  const cashP = Math.max(0, parseFloat(document.getElementById('cashPrice').value) || 0);
+  const salary = Math.max(0, parseFloat(document.getElementById('salary').value) || 0);
+  const spent = Math.max(0, parseFloat(document.getElementById('spentSoFar').value) || 0);
+  const cardRate = Math.max(0, parseFloat(document.getElementById('cardRate').value) || 0) / 100;
+  const checkRate = Math.max(0, parseFloat(document.getElementById('checkRate').value) || 0) / 100;
+
+  const threshold = salary * 0.25;
+  const margRate = salary > 0 ? getMarginalRate(salary) : 0;
+  const dedLimit = salary <= 7000 ? 300 : 250;
+
+  const priorExcess = Math.max(0, spent - threshold);
+  const remLimit = Math.max(0, dedLimit - priorExcess * 0.20);
+  const elig = Math.max(0, (spent + regP) - Math.max(spent, threshold));
+
+  // 1. 카드 정가
+  const cardInstant = regP * cardRate;
+  const cardTax = Math.min(remLimit, elig * 0.15) * margRate;
+  const cardNet = regP - cardInstant - cardTax;
+
+  // 2. 체크카드 · 현금영수증 정가
+  const recInstant = regP * checkRate;
+  const recTax = Math.min(remLimit, elig * 0.30) * margRate;
+  const recNet = regP - recInstant - recTax;
+
+  // 3. 현금 할인가 (영수증 X)
+  const cashNet = cashP;
+  const cashDiscAmt = regP - cashP;
+  const cashDiscPct = regP > 0 ? (cashDiscAmt / regP) * 100 : 0;
+
+  const opts = [
+    { key: 'card', name: '💳 신용카드 정가', cls: 'c', vCls: '', net: cardNet },
+    { key: 'rec',  name: '🧾 체크·현금영수증', cls: 'r', vCls: 'is-rec', net: recNet },
+    { key: 'cash', name: '💵 현금 할인가(영수증 X)', cls: 'm', vCls: 'is-cash', net: cashNet }
+  ].sort((a, b) => a.net - b.net);
+
+  const best = opts[0];
+  const second = opts[1];
+  const leadWon = (second.net - best.net) * 10000;
+
+  const vBox = document.getElementById('verdictBox');
+  vBox.classList.remove('is-rec', 'is-cash');
+  if (best.vCls) vBox.classList.add(best.vCls);
+
+  document.getElementById('verdictTitle').innerHTML =
+    `<span class="${best.cls}">${best.name}</span>가 2등보다 약 <span class="mono ${best.cls}">${fmt(leadWon, 0)}원</span> 더 이득이에요`;
+  document.getElementById('verdictSub').textContent =
+    best.key === 'cash'
+      ? `현금 할인(${fmt(cashDiscAmt * 10000, 0)}원, ${cashDiscPct.toFixed(1)}%)이 카드 혜택·연말정산 환급을 모두 앞섰어요.`
+      : best.key === 'rec'
+        ? `체크카드 혜택(${fmt(recInstant * 10000, 0)}원) + 연말정산 30% 환급(${fmt(recTax * 10000, 0)}원) 합계가 가장 커요!`
+        : `신용카드 캐시백(${fmt(cardInstant * 10000, 0)}원) + 연말정산(${fmt(cardTax * 10000, 0)}원) 합계가 가장 유리해요.`;
+
+  // 흥정 기준선: 정가 결제(카드 vs 현금영수증 중 더 유리한 쪽)보다 싸야 현금할인가가 1등
+  const bestOfficial = Math.min(cardNet, recNet);
+  const bePct = regP > 0 ? ((regP - bestOfficial) / regP) * 100 : 0;
+  document.getElementById('breakevenBox').innerHTML =
+    `⚖️ <b>흥정 기준선</b>: 사장님이 영수증 없는 현금가를 <b>${fmt(bestOfficial, 2)}만원 이하</b>(${bePct.toFixed(1)}% 이상 할인)로 해줄 때만 현금가가 1등이에요.`;
+
+  // KPI cards
+  ['Card','Rec','Cash'].forEach(k => {
+    document.getElementById('kpi' + k).classList.remove('win');
+    document.getElementById('tag' + k).style.display = 'none';
+  });
+  const winMap = { card: 'Card', rec: 'Rec', cash: 'Cash' };
+  document.getElementById('kpi' + winMap[best.key]).classList.add('win');
+  document.getElementById('tag' + winMap[best.key]).style.display = 'inline-block';
+
+  document.getElementById('kCardNet').textContent = `${fmt(cardNet, 2)}만원`;
+  document.getElementById('kCardSub').textContent = `캐시백 ${fmt(cardInstant,2)}만 + 환급 ${fmt(cardTax,2)}만`;
+  document.getElementById('kRecNet').textContent = `${fmt(recNet, 2)}만원`;
+  document.getElementById('kRecSub').textContent = `혜택 ${fmt(recInstant,2)}만 + 환급 ${fmt(recTax,2)}만`;
+  document.getElementById('kCashNet').textContent = `${fmt(cashNet, 2)}만원`;
+  document.getElementById('kCashSub').textContent = `${cashDiscPct.toFixed(1)}% 즉시할인 · 환급 0원`;
+
+  document.getElementById('bracketBadge').textContent = salary > 0 ? `한계세율 ${(margRate*100).toFixed(1)}%` : '연봉 미입력';
+  const pct = threshold > 0 ? Math.min(100, (spent / threshold) * 100) : 0;
+  document.getElementById('threshFill').style.width = `${pct}%`;
+  document.getElementById('threshNote').innerHTML = salary > 0
+    ? `공제 시작선(연봉 25%): <b>${fmt(threshold, 0)}만원</b> · 현재 누적 <b>${fmt(spent, 0)}만원</b> (${pct.toFixed(0)}%)<br>` +
+      (elig <= 0 ? `25% 미만이라 연말정산 환급이 0원이에요.` : `25% 초과 구간! 현금영수증이 카드보다 연말정산 <b>${fmt((recTax - cardTax)*10000, 0)}원</b> 더 돌려받아요.`)
+    : `연봉을 입력하면 25% 문턱과 한계세율을 자동 계산해요.`;
+
+  document.getElementById('compBody').innerHTML = `
+    <tr><td>결제 금액</td><td class="mono">${fmt(regP,1)}만</td><td class="mono">${fmt(regP,1)}만</td><td class="mono">${fmt(cashP,1)}만</td></tr>
+    <tr><td>카드 혜택/캐시백</td><td class="mono">-${fmt(cardInstant,2)}만</td><td class="mono">-${fmt(recInstant,2)}만</td><td class="mono">0만</td></tr>
+    <tr><td>연말정산 환급</td><td class="mono">-${fmt(cardTax,2)}만</td><td class="mono">-${fmt(recTax,2)}만</td><td class="mono">0만</td></tr>
+    <tr class="total"><td>실질 총 지출</td><td class="mono">${fmt(cardNet,2)}만</td><td class="mono">${fmt(recNet,2)}만</td><td class="mono">${fmt(cashNet,2)}만</td></tr>
+  `;
+}
+
+KEYS.forEach(k => {
+  document.getElementById(k).addEventListener('input', () => { saveKey(k); calc(); });
+});
+
+loadState();
+calc();
+</script>
+</body>
+</html>
