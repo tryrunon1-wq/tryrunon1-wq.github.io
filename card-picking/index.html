@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 신용카드, 손해보고 있진 않을까? | 카드 피킹률·할부 비교기</title>
+<meta name="description" content="내가 가진 신용카드, 너무 많지 않을까? 카드별 월 소비금액, 연회비, 혜택(할인·적립) 비율을 직접 입력해 실질 피킹률과 연회비 본전 기준액, 정리 추천 카드를 한눈에 확인하세요.">
+<meta name="keywords" content="신용카드 피킹률 계산기, 카드 피킹율, 카드 정리, 연회비 본전 계산, 신용카드 개수 점검">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 신용카드, 손해보고 있진 않을까?">
+<meta property="og:description" content="카드별 소비금액·연회비·혜택 비율(%)만 넣으면 실질 피킹률과 해지 검토 카드를 한 표로 보여줍니다.">
+<meta name="google-adsense-account" content="ca-pub-3141919151350575">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3141919151350575" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --border: #dfe3ea;
+    --text: #15181e;
+    --muted: #667085;
+    --good: #0f766e;
+    --good-bg: #e6f6f4;
+    --mid: #b45309;
+    --mid-bg: #fef4e6;
+    --bad: #be123c;
+    --bad-bg: #ffe9ef;
+    --accent: #1e293b;
+    --radius: 14px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #212630;
+      --border: #2c3340;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --good: #2dd4bf;
+      --good-bg: #112d2b;
+      --mid: #fbbf24;
+      --mid-bg: #2c210b;
+      --bad: #fb7185;
+      --bad-bg: #32131c;
+      --accent: #f1f5f9;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 18px 16px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .nav a.active { color: var(--text); font-weight: 700; border-color: var(--accent); }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .btn-row { display: flex; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  .diag {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-left: 5px solid var(--good);
+  }
+  .diag.warn { border-left-color: var(--mid); }
+  .diag.danger { border-left-color: var(--bad); }
+  .diag-title { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .diag-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi-l { font-size: 11.5px; color: var(--muted); }
+  .kpi-v { font-size: 18px; font-weight: 800; margin-top: 3px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-title span.sub { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 580px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+  .pill.good { background: var(--good-bg); color: var(--good); }
+  .pill.mid { background: var(--mid-bg); color: var(--mid); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+
+  .editors { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .editors { grid-template-columns: repeat(2, 1fr); } }
+  .item-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .name-input {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--sans);
+    background: transparent;
+    color: var(--text);
+    border: none;
+    border-bottom: 1px dashed var(--border);
+    padding: 2px 0;
+    width: 100%;
+    outline: none;
+  }
+  .del-btn { background: none; border: none; color: var(--muted); font-size: 12px; cursor: pointer; flex-shrink: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .f label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .iw { position: relative; display: flex; align-items: center; }
+  .iw input {
+    width: 100%;
+    padding: 7px 26px 7px 8px;
+    font-size: 13px;
+    font-family: var(--mono);
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+  }
+  .iw span { position: absolute; right: 7px; font-size: 10.5px; color: var(--muted); pointer-events: none; }
+  .item-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bars { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 56px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s; }
+
+  .guide {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .guide h2 { font-size: 16.5px; font-weight: 700; margin-bottom: 10px; }
+  .guide h3 { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+  .guide p, .guide li { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+  .guide ul { padding-left: 18px; }
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .inst-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) { .inst-grid { grid-template-columns: 340px minmax(0, 1fr); align-items: start; } }
+  .field-g { margin-bottom: 11px; }
+  .field-g label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .field-g select, .field-g input {
+    width: 100%;
+    padding: 9px 11px;
+    font-size: 14px;
+    font-family: var(--mono);
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+  }
+  .field-g select { font-family: var(--sans); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="../">🏠 전·월세 실질 주거비 계산기</a>
+    <a href="./" class="active">💳 신용카드 피킹률 점검기</a>
+  </nav>
+
+  <header>
+    <div>
+      <h1>내 신용카드, 손해보고 있진 않을까?</h1>
+      <p>카드별 피킹률 점검부터 큰 결제 일시불 vs 할부 손익까지 한 번에 비교해요</p>
+    </div>
+    <div class="btn-row" id="pickingActions">
+      <button class="btn" id="resetBtn" type="button">예시 불러오기</button>
+      <button class="btn primary" id="addBtn" type="button">+ 카드 추가</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" type="button" data-tab="picking">💳 카드 피킹률 점검</button>
+    <button class="tab-btn" type="button" data-tab="installment">🛒 일시불 vs 할부 비교</button>
+  </div>
+
+  <div class="panel active" id="panel-picking">
+
+  <div class="diag" id="diagBox">
+    <div class="diag-title" id="diagTitle">계산 중...</div>
+    <div class="diag-sub" id="diagSub"></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-l">보유 카드 수</div>
+      <div class="kpi-v mono" id="kCount">-</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">월 총 소비금액</div>
+      <div class="kpi-v mono" id="kSpend">-</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">연 총 연회비</div>
+      <div class="kpi-v mono" id="kFee">-</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">전체 통합 피킹률</div>
+      <div class="kpi-v mono" id="kPick">-</div>
+    </div>
+  </div>
+
+  <div class="card" style="background:transparent;border:none;padding:0;margin-bottom:14px;">
+    <div class="card-title" style="margin-bottom:10px;">✏️ 카드별 조건 직접 입력 <span class="sub">원하는 만큼 카드를 추가할 수 있어요</span></div>
+    <div class="editors" id="editorsBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 카드별 피킹률 · 본전 기준 비교표 <span class="sub">단위: 만원</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>카드명</th>
+            <th>월 소비</th>
+            <th>연회비</th>
+            <th>혜택 비율</th>
+            <th>월 순혜택</th>
+            <th>본전 최소소비</th>
+            <th>실질 피킹률</th>
+            <th>판정</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 카드별 실질 피킹률 비교 <span class="sub">3% 이상 알짜 · 1% 미만 정리 검토</span></div>
+    <div class="bars" id="barsBox"></div>
+  </div>
+  </div>
+
+  <!-- Tab 2: Lump-sum vs Installment -->
+  <div class="panel" id="panel-installment">
+    <div class="diag" id="instDiagBox">
+      <div class="diag-title" id="instDiagTitle">계산 중...</div>
+      <div class="diag-sub" id="instDiagSub"></div>
+    </div>
+
+    <div class="inst-grid">
+      <div class="card">
+        <div class="card-title">🛒 결제 · 할부 조건</div>
+        <div class="field-g">
+          <label for="iAmount">결제 금액 (만원)</label>
+          <input id="iAmount" type="number" min="1" step="10" value="200">
+        </div>
+        <div class="row-2">
+          <div class="field-g">
+            <label for="iCashback">일시불 캐시백 (%)</label>
+            <input id="iCashback" type="number" min="0" max="30" step="0.1" value="2.0">
+          </div>
+          <div class="field-g">
+            <label for="iMonths">할부 개월 수</label>
+            <input id="iMonths" type="number" min="2" max="36" step="1" value="6">
+          </div>
+        </div>
+        <div class="field-g">
+          <label for="iType">할부 유형</label>
+          <select id="iType">
+            <option value="free">무이자 할부 (0%)</option>
+            <option value="paid">유이자 할부 (금리 입력)</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field-g" id="iRateWrap" style="display:none;">
+            <label for="iRate">할부 금리 (연 %)</label>
+            <input id="iRate" type="number" min="0" max="25" step="0.1" value="14.5">
+          </div>
+          <div class="field-g">
+            <label for="iOpp">내 돈 기회비용 (연 %)</label>
+            <input id="iOpp" type="number" min="0" max="20" step="0.1" value="3.5">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 일시불 vs 할부 실질 비용 비교 <span class="sub">단위: 만원</span></div>
+        <div class="table-wrap">
+          <table style="min-width:0;">
+            <thead>
+              <tr>
+                <th>항목</th>
+                <th>일시불</th>
+                <th>할부</th>
+              </tr>
+            </thead>
+            <tbody id="instTableBody"></tbody>
+          </table>
+        </div>
+        <div class="diag-sub" id="instBreakeven" style="margin-top:12px;padding:10px 12px;background:var(--surface-2);border-radius:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <article class="guide">
+    <h2>신용카드 피킹률, 몇 %부터 괜찮은 걸까?</h2>
+    <p>카드를 여러 장 쓰면 전월 실적이 분산되어 정작 연회비만 내고 혜택은 못 챙기는 경우가 많습니다. 카드별로 내가 받는 캐시백·할인·적립 비율과 연회비를 함께 넣어야 진짜 수익률이 나옵니다.</p>
+    <h3>1. 피킹률 계산 공식</h3>
+    <ul>
+      <li><strong>실질 피킹률(%)</strong> = ((월 소비금액 × 혜택 비율 − (연회비 ÷ 12)) ÷ 월 소비금액) × 100</li>
+      <li><strong>연회비 본전 최소소비</strong> = (연회비 ÷ 12) ÷ 혜택 비율</li>
+    </ul>
+    <h3>2. 카드 정리 기준 가이드</h3>
+    <ul>
+      <li><strong>3% 이상 (알짜 유지)</strong>: 전월 실적 구간에 딱 맞춰 쓰면 연회비 대비 높은 효율을 내는 카드입니다.</li>
+      <li><strong>1~3% (보통)</strong>: 무난한 수준이지만, 다른 주력 카드로 소비를 몰았을 때 더 유리한지 비교해 보세요.</li>
+      <li><strong>1% 미만 또는 적자 (정리 검토)</strong>: 연회비를 빼면 남는 게 거의 없거나 오히려 손해입니다. 해지 후 주력 카드에 실적을 합치는 편이 유리합니다.</li>
+    </ul>
+  </article>
+
+  <footer>
+    <span>입력하신 카드 정보는 서버에 저장되지 않고 브라우저에만 보관됩니다.</span>
+    <span><a href="../privacy.html">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<script>
+const STORAGE_KEY = 'pub_card_picking_v1';
+const DEFAULTS = [
+  { id: 'c1', name: '생활비 주력 카드', spend: 40, fee: 2, rate: 3.5 },
+  { id: 'c2', name: '쇼핑·배달 서브 카드', spend: 20, fee: 2, rate: 2.0 },
+  { id: 'c3', name: '통신·구독용 카드', spend: 10, fee: 2.5, rate: 1.0 }
+];
+let cards = [];
+
+function loadCards() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p) && p.length > 0) { cards = p; return; }
+    } catch (e) {}
+  }
+  cards = DEFAULTS.map(c => ({ ...c }));
+}
+function saveCards() { localStorage.setItem(STORAGE_KEY, JSON.stringify(cards)); }
+function fmt(n, d = 1) {
+  const f = Math.pow(10, d);
+  return (Math.round(n * f) / f).toLocaleString('ko-KR', { maximumFractionDigits: d });
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function analyzeCard(c) {
+  const spend = Math.max(0, Number(c.spend) || 0);
+  const fee = Math.max(0, Number(c.fee) || 0);
+  const rate = Math.max(0, Number(c.rate) || 0);
+  const monthlyFee = fee / 12;
+  const grossBenefit = spend * (rate / 100);
+  const netBenefit = grossBenefit - monthlyFee;
+  const pickRate = spend > 0 ? (netBenefit / spend) * 100 : (fee > 0 ? -100 : 0);
+  const breakevenSpend = rate > 0 ? monthlyFee / (rate / 100) : (fee > 0 ? Infinity : 0);
+
+  let status = 'mid', label = '보통';
+  if (spend === 0 && fee > 0) { status = 'bad'; label = '미사용·적자'; }
+  else if (pickRate < 1.0) { status = 'bad'; label = pickRate < 0 ? '적자·정리' : '저효율·정리'; }
+  else if (pickRate >= 3.0) { status = 'good'; label = '알짜 유지'; }
+
+  return { ...c, spend, fee, rate, monthlyFee, grossBenefit, netBenefit, pickRate, breakevenSpend, status, label };
+}
+
+function renderStats() {
+  const list = cards.map(analyzeCard);
+  const totalSpend = list.reduce((a, b) => a + b.spend, 0);
+  const totalFee = list.reduce((a, b) => a + b.fee, 0);
+  const totalNet = list.reduce((a, b) => a + b.netBenefit, 0);
+  const totalPick = totalSpend > 0 ? (totalNet / totalSpend) * 100 : 0;
+  const badCards = list.filter(x => x.status === 'bad');
+
+  document.getElementById('kCount').textContent = `${list.length}장`;
+  document.getElementById('kSpend').textContent = `${fmt(totalSpend)}만원`;
+  document.getElementById('kFee').textContent = `${fmt(totalFee)}만원`;
+  document.getElementById('kPick').textContent = `${totalPick.toFixed(2)}%`;
+
+  const diagBox = document.getElementById('diagBox');
+  const diagTitle = document.getElementById('diagTitle');
+  const diagSub = document.getElementById('diagSub');
+  diagBox.classList.remove('warn', 'danger');
+
+  if (badCards.length > 0) {
+    diagBox.classList.add(badCards.some(x => x.pickRate < 0) ? 'danger' : 'warn');
+    diagTitle.textContent = `정리 검토가 필요한 카드가 ${badCards.length}장 있어요`;
+    diagSub.textContent = `${badCards.map(x => x.name).join(', ')}의 피킹률이 1% 미만이거나 연회비 대비 손해예요. 카드를 줄이고 실적을 몰아주면 전체 피킹률(${totalPick.toFixed(2)}%)을 올릴 수 있어요.`;
+  } else if (list.length >= 4 && totalPick < 2.0) {
+    diagBox.classList.add('warn');
+    diagTitle.textContent = `카드 ${list.length}장에 소비가 분산되어 있어요`;
+    diagSub.textContent = `적자는 아니지만 전체 피킹률이 ${totalPick.toFixed(2)}%로 낮아요. 주력 1~2장으로 모으면 혜택을 더 크게 챙길 수 있어요.`;
+  } else {
+    diagTitle.textContent = `전체 카드 효율이 괜찮아요 (통합 ${totalPick.toFixed(2)}%)`;
+    diagSub.textContent = `보유 중인 ${list.length}장 모두 연회비 이상의 혜택을 챙기고 있어요. 월 순혜택은 약 ${fmt(totalNet, 2)}만원이에요.`;
+  }
+
+  document.getElementById('tableBody').innerHTML = list.map(c => `
+    <tr>
+      <td><b>${escapeHtml(c.name)}</b></td>
+      <td class="mono">${fmt(c.spend)}만</td>
+      <td class="mono">${fmt(c.fee)}만</td>
+      <td class="mono">${c.rate.toFixed(1)}%</td>
+      <td class="mono">${fmt(c.netBenefit, 2)}만</td>
+      <td class="mono">${c.breakevenSpend === Infinity ? '불가' : fmt(c.breakevenSpend, 1) + '만'}</td>
+      <td class="mono"><b>${c.pickRate.toFixed(2)}%</b></td>
+      <td><span class="pill ${c.status}">${c.label}</span></td>
+    </tr>
+  `).join('');
+
+  const maxBar = Math.max(5, ...list.map(x => Math.max(0, x.pickRate)));
+  document.getElementById('barsBox').innerHTML = list.map(c => {
+    const pct = Math.max(0, Math.min(100, (c.pickRate / maxBar) * 100));
+    const color = c.status === 'good' ? 'var(--good)' : (c.status === 'mid' ? 'var(--mid)' : 'var(--bad)');
+    return `
+      <div class="bar-row">
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+        <span class="mono" style="text-align:right;font-weight:700;">${c.pickRate.toFixed(2)}%</span>
+      </div>
+    `;
+  }).join('');
+
+  list.forEach(c => {
+    const foot = document.getElementById('foot_' + c.id);
+    if (foot) {
+      foot.innerHTML = `<span>월 혜택 ${fmt(c.grossBenefit, 2)}만 · 연회비/월 ${fmt(c.monthlyFee, 2)}만</span><span><b>피킹률 ${c.pickRate.toFixed(2)}%</b></span>`;
+    }
+  });
+}
+
+function renderEditors() {
+  const box = document.getElementById('editorsBox');
+  box.innerHTML = cards.map((c, idx) => `
+    <div class="item-box">
+      <div class="item-head">
+        <input class="name-input" type="text" value="${escapeHtml(c.name)}" data-idx="${idx}" data-field="name" aria-label="카드명">
+        ${cards.length > 1 ? `<button class="del-btn" type="button" data-del="${idx}">삭제</button>` : ''}
+      </div>
+      <div class="grid-3">
+        <div class="f">
+          <label>월 소비</label>
+          <div class="iw"><input type="number" min="0" step="1" value="${c.spend}" data-idx="${idx}" data-field="spend"><span>만</span></div>
+        </div>
+        <div class="f">
+          <label>연회비</label>
+          <div class="iw"><input type="number" min="0" step="0.5" value="${c.fee}" data-idx="${idx}" data-field="fee"><span>만</span></div>
+        </div>
+        <div class="f">
+          <label>혜택 비율</label>
+          <div class="iw"><input type="number" min="0" step="0.1" value="${c.rate}" data-idx="${idx}" data-field="rate"><span>%</span></div>
+        </div>
+      </div>
+      <div class="item-foot" id="foot_${c.id}"></div>
+    </div>
+  `).join('');
+
+  box.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const idx = Number(e.target.dataset.idx);
+      const field = e.target.dataset.field;
+      cards[idx][field] = field === 'name' ? e.target.value : (parseFloat(e.target.value) || 0);
+      saveCards();
+      renderStats();
+    });
+  });
+  box.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const idx = Number(e.target.dataset.del);
+      cards.splice(idx, 1);
+      saveCards();
+      renderEditors();
+      renderStats();
+    });
+  });
+}
+
+document.getElementById('addBtn').addEventListener('click', () => {
+  cards.push({ id: 'c' + Date.now(), name: `카드 ${cards.length + 1}`, spend: 30, fee: 1.5, rate: 2.0 });
+  saveCards();
+  renderEditors();
+  renderStats();
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  cards = DEFAULTS.map(c => ({ ...c }));
+  saveCards();
+  renderEditors();
+  renderStats();
+});
+
+loadCards();
+renderEditors();
+renderStats();
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.getElementById('panel-' + tab).classList.add('active');
+    document.getElementById('pickingActions').style.display = tab === 'picking' ? 'flex' : 'none';
+  });
+});
+
+// Tab 2: Installment vs Lump-sum
+const INST_KEYS = ['iAmount','iCashback','iMonths','iType','iRate','iOpp'];
+function loadInst() {
+  INST_KEYS.forEach(k => {
+    const s = localStorage.getItem('pub_inst_' + k);
+    if (s !== null) document.getElementById(k).value = s;
+  });
+}
+function calcInst() {
+  const amt = Math.max(0, parseFloat(document.getElementById('iAmount').value) || 0);
+  const cbRate = Math.max(0, parseFloat(document.getElementById('iCashback').value) || 0) / 100;
+  const months = Math.max(2, Math.round(parseFloat(document.getElementById('iMonths').value) || 2));
+  const type = document.getElementById('iType').value;
+  const instRate = type === 'paid' ? Math.max(0, parseFloat(document.getElementById('iRate').value) || 0) / 100 : 0;
+  const oppRate = Math.max(0, parseFloat(document.getElementById('iOpp').value) || 0) / 100;
+
+  document.getElementById('iRateWrap').style.display = type === 'paid' ? 'block' : 'none';
+
+  const cbGain = amt * cbRate;
+  const lumpNet = amt - cbGain;
+
+  const instInterest = amt * (instRate / 12) * ((months + 1) / 2);
+  const oppGain = amt * (oppRate / 12) * ((months + 1) / 2);
+  const instNet = amt + instInterest - oppGain;
+  const monthPay = (amt + instInterest) / months;
+
+  const diff = instNet - lumpNet; // +면 일시불 유리
+  const dBox = document.getElementById('instDiagBox');
+  const dTitle = document.getElementById('instDiagTitle');
+  const dSub = document.getElementById('instDiagSub');
+  dBox.classList.remove('warn', 'danger');
+
+  if (Math.abs(diff) < 0.05) {
+    dTitle.textContent = '일시불과 할부 실질 비용이 거의 같아요';
+    dSub.textContent = `두 방식의 차이가 500원 미만이에요.`;
+  } else if (diff > 0) {
+    dTitle.textContent = `일시불이 약 ${fmt(diff, 2)}만원 더 이득이에요`;
+    dSub.textContent = `일시불 캐시백(${fmt(cbGain, 2)}만)이 할부 기간 기회비용 수익(${fmt(oppGain, 2)}만)${instInterest > 0 ? ' − 이자(' + fmt(instInterest, 2) + '만)' : ''}보다 커요.`;
+  } else {
+    dBox.classList.add('warn');
+    dTitle.textContent = `${months}개월 ${type === 'free' ? '무이자 ' : ''}할부가 약 ${fmt(-diff, 2)}만원 더 이득이에요`;
+    dSub.textContent = `할부 기간 동안 남은 돈을 굴린 수익(${fmt(oppGain, 2)}만)이 일시불 캐시백(${fmt(cbGain, 2)}만)보다 커요.`;
+  }
+
+  document.getElementById('instTableBody').innerHTML = `
+    <tr><td>원금 결제</td><td class="mono">${fmt(amt, 1)}만</td><td class="mono">${fmt(amt, 1)}만 (월 ${fmt(monthPay, 1)}만)</td></tr>
+    <tr><td>일시불 캐시백 혜택</td><td class="mono" style="color:var(--good)">-${fmt(cbGain, 2)}만</td><td class="mono">0만</td></tr>
+    <tr><td>할부 이자 부담</td><td class="mono">0만</td><td class="mono" style="color:${instInterest > 0 ? 'var(--bad)' : 'var(--muted)'}">+${fmt(instInterest, 2)}만</td></tr>
+    <tr><td>여유자금 기회수익</td><td class="mono">0만</td><td class="mono" style="color:var(--good)">-${fmt(oppGain, 2)}만</td></tr>
+    <tr style="font-weight:700;"><td>실질 총 부담액</td><td class="mono">${fmt(lumpNet, 2)}만</td><td class="mono">${fmt(instNet, 2)}만</td></tr>
+  `;
+
+  const beCbPct = amt > 0 ? Math.max(0, ((oppGain - instInterest) / amt) * 100) : 0;
+  document.getElementById('instBreakeven').innerHTML = beCbPct > 0
+    ? `⚖️ <b>손익분기 기준</b>: 일시불 캐시백이 <b>${beCbPct.toFixed(2)}%</b> 이상이면 일시불이 유리하고, 그 미만이면 ${months}개월 할부가 유리해요.`
+    : `⚖️ <b>손익분기 기준</b>: 유이자 할부 이자가 기회수익보다 커서, 캐시백이 0%여도 일시불이 유리해요.`;
+}
+
+INST_KEYS.forEach(k => {
+  const el = document.getElementById(k);
+  const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+  el.addEventListener(evt, () => {
+    localStorage.setItem('pub_inst_' + k, el.value);
+    calcInst();
+  });
+});
+loadInst();
+calcInst();
+</script>
+</body>
+</html>
