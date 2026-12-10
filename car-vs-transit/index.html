@@ -672,6 +672,14 @@ function fmtExact(n) {
   return Math.round(n).toLocaleString('ko-KR') + '원';
 }
 
+function josa(word) {
+  // '이'/'가' 조사: 마지막 글자에 받침이 있으면 '이'
+  const s = String(word || '').trim();
+  const code = s ? s.charCodeAt(s.length - 1) : 0;
+  if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 ? '이' : '가';
+  return '가';
+}
+
 function calcRegTax(priceWon, type) {
   const supply = priceWon / 1.1; // VAT excluded base
   if (type === 'compact') {
@@ -828,7 +836,7 @@ function update() {
   if (best.id === 'rent') v.classList.add('is-rent');
 
   const cls = best.id === 'car' ? 'c' : best.id === 'rent' ? 'r' : 'p';
-  $('verdictTitle').innerHTML = `<span class="${cls}">${best.name}</span>이 월 ${fmtWon(second.val - best.val)} 더 저렴해요!`;
+  $('verdictTitle').innerHTML = `<span class="${cls}">${best.name}</span>${josa(best.name)} 월 ${fmtWon(second.val - best.val)} 더 저렴해요!`;
   $('verdictSub').textContent = `${holdYears}년 보유 · 월 ${totalKm.toLocaleString('ko-KR')}km 주행 기준 (${best.name} 월 ${fmtWon(best.val)})`;
 
   // Breakeven taxi rides vs Car
