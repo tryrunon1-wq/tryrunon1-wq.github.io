@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>빚, 무조건 먼저 갚는 게 맞을까? | 상환 vs 예금·투자 현금흐름 비교기</title>
+<meta name="description" content="빚을 먼저 갚을까, 여윳돈을 예금·적금·투자에 굴릴까? 원리금균등·원금균등·만기일시상환별 이자 절감액과 중도상환수수료, 이자소득세, 손익분기 금리까지 한 번에 비교합니다.">
+<meta name="keywords" content="빚 갚기 예금 비교, 대출 중도상환 이득, 원리금균등 원금균등 만기일시 차이, 예금 적금 이자 계산기, 손익분기 금리">
+<meta property="og:type" content="website">
+<meta property="og:title" content="빚, 무조건 먼저 갚는 게 맞을까?">
+<meta property="og:description" content="남은 대출을 갚아 아끼는 이자와 여윳돈을 굴리는 세후 수익을 같은 기간으로 비교하고, 손익분기 예금금리를 알려드려요.">
+<meta property="og:url" content="https://tryrunon1-wq.github.io/debt-vs-save/">
+<meta property="og:site_name" content="전·월세·카드 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="빚, 무조건 먼저 갚는 게 맞을까?">
+<meta name="twitter:description" content="상환방식 3종과 중도상환수수료·이자소득세까지 반영한 빚 갚기 vs 굴리기 비교기">
+<link rel="canonical" href="https://tryrunon1-wq.github.io/debt-vs-save/">
+<meta name="google-adsense-account" content="ca-pub-3141919151350575">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3141919151350575" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "빚, 무조건 먼저 갚는 게 맞을까?",
+  "url": "https://tryrunon1-wq.github.io/debt-vs-save/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "원리금균등·원금균등·만기일시상환의 남은 기간 이자 절감액과 중도상환수수료, 예금·적금·투자의 세후 수익을 비교하는 계산기",
+  "inLanguage": "ko"
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eff1f5;
+    --border: #dfe3eb;
+    --text: #141820;
+    --muted: #647082;
+    --debt-c: #0f766e;
+    --debt-bg: #e6f6f4;
+    --save-c: #2563eb;
+    --save-bg: #eff6ff;
+    --bad: #be123c;
+    --radius: 14px;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1217;
+      --surface: #171b22;
+      --surface-2: #202631;
+      --border: #2c3442;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --debt-c: #2dd4bf;
+      --debt-bg: #112d2b;
+      --save-c: #60a5fa;
+      --save-bg: #172554;
+      --bad: #fb7185;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 12.5px; color: var(--muted); }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  .verdict {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-left: 5px solid var(--debt-c);
+  }
+  .verdict.is-save { border-left-color: var(--save-c); }
+  .verdict-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .verdict-title .d { color: var(--debt-c); }
+  .verdict-title .s { color: var(--save-c); }
+  .verdict-sub { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .breakeven {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 780px) { .layout { grid-template-columns: 370px minmax(0, 1fr); align-items: start; } }
+  .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .save-actions { display: flex; gap: 6px; align-items: center; }
+  .btn-sm {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+  }
+  .btn-sm.primary { background: var(--debt-c); color: #fff; border-color: var(--debt-c); }
+  .save-msg { font-size: 11px; color: var(--debt-c); font-weight: 600; margin-top: 8px; min-height: 16px; }
+
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 11px; }
+  .preset-btn {
+    font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+  }
+  .preset-btn.active { background: var(--debt-bg); color: var(--debt-c); border-color: var(--debt-c); }
+  .preset-btn.save-p.active { background: var(--save-bg); color: var(--save-c); border-color: var(--save-c); }
+
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 11px; }
+  .seg button {
+    padding: 7px 6px; font-size: 12px; font-weight: 700; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button.active {
+    background: var(--debt-bg); color: var(--debt-c); border-color: var(--debt-c);
+  }
+  .seg-save button.active {
+    background: var(--save-bg); color: var(--save-c); border-color: var(--save-c);
+  }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .row-2:last-child { margin-bottom: 0; }
+  .f label { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .iw { position: relative; display: flex; align-items: center; }
+  .iw input, .iw select {
+    width: 100%;
+    padding: 8px 34px 8px 10px;
+    font-size: 14px;
+    font-family: var(--mono);
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+  }
+  .iw input:focus, .iw select:focus { border-color: var(--debt-c); }
+  .unit { position: absolute; right: 9px; font-size: 11.5px; color: var(--muted); pointer-events: none; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .check-row input { margin-top: 3px; accent-color: var(--debt-c); width: 15px; height: 15px; flex-shrink: 0; }
+
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .compare-grid { grid-template-columns: 1fr; } }
+  .side {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side.winner { border-color: var(--debt-c); box-shadow: 0 0 0 1px var(--debt-c) inset; }
+  .side.winner.save-w { border-color: var(--save-c); box-shadow: 0 0 0 1px var(--save-c) inset; }
+  .side-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .side-name { font-size: 14px; font-weight: 800; }
+  .badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .badge.d { background: var(--debt-bg); color: var(--debt-c); }
+  .badge.s { background: var(--save-bg); color: var(--save-c); }
+  .big { font-size: 21px; font-weight: 800; font-family: var(--mono); letter-spacing: -0.02em; }
+  .big.d { color: var(--debt-c); }
+  .big.s { color: var(--save-c); }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; gap: 8px; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-family: var(--mono); font-weight: 600; text-align: right; }
+  .kv .v.bad { color: var(--bad); }
+  .kv .v.good { color: var(--debt-c); }
+  .sep { border-top: 1px dashed var(--border); margin: 2px 0; }
+
+  .bar-row { margin-top: 8px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s; }
+  .bar-fill.d { background: var(--debt-c); }
+  .bar-fill.s { background: var(--save-c); }
+
+  .method-note {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 10px;
+    line-height: 1.55;
+  }
+
+  .disclaimer {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .nav a.active { color: var(--text); font-weight: 700; border-color: var(--text); }
+
+  .guide {
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .guide h2 { font-size: 16.5px; font-weight: 700; margin-bottom: 10px; }
+  .guide h3 { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+  .guide p, .guide li { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+  .guide ul { padding-left: 18px; }
+
+  footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="../">🏠 월세·반전세·전세 뭐가 더 이득일까?</a>
+    <a href="../card-picking/">💳 내 신용카드, 손해보고 있진 않을까?</a>
+    <a href="../card-vs-cash/">⚖️ 현금 주면 깎아준다고? 진짜 이득일까?</a>
+    <a href="../installment-vs-lump/">🛒 일시불 vs 할부, 뭐가 더 이득일까?</a>
+    <a href="./" class="active">🏦 빚, 무조건 먼저 갚는 게 맞을까?</a>
+  </nav>
+
+  <header>
+    <div>
+      <h1>빚, 무조건 먼저 갚는 게 맞을까?</h1>
+      <p>원리금균등 · 원금균등 · 만기일시상환, 중도상환수수료, 이자소득세까지 반영한 현금흐름 비교기</p>
+    </div>
+  </header>
+
+  <div class="verdict" id="verdict">
+    <div class="verdict-title" id="verdictTitle">계산 중...</div>
+    <div class="verdict-sub" id="verdictSub"></div>
+    <div class="breakeven" id="breakeven"></div>
+  </div>
+
+  <div class="layout">
+    <div class="col">
+      <div class="card">
+        <div class="card-title">
+          <span>💳 내 대출 조건</span>
+          <div class="save-actions">
+            <button type="button" class="btn-sm primary" id="saveBtn">💾 내 설정 저장</button>
+            <button type="button" class="btn-sm" id="resetBtn">초기화</button>
+          </div>
+        </div>
+
+        <div class="presets" id="presets">
+          <button type="button" class="preset-btn" data-preset="student">🎓 학자금</button>
+          <button type="button" class="preset-btn" data-preset="credit">💳 신용·마통</button>
+          <button type="button" class="preset-btn" data-preset="mortgage">🏠 주담대·전세</button>
+        </div>
+
+        <div class="f" style="margin-bottom:10px;">
+          <label>상환 방식 (부채 3종)</label>
+          <div class="seg" id="repaySeg">
+            <button type="button" data-method="epi" class="active">원리금균등</button>
+            <button type="button" data-method="ep">원금균등</button>
+            <button type="button" data-method="bullet">만기일시</button>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="f">
+            <label>남은 대출 원금</label>
+            <div class="iw"><input type="number" id="principal" value="3000" min="1" step="100"><span class="unit">만원</span></div>
+          </div>
+          <div class="f">
+            <label>대출 금리 (연)</label>
+            <div class="iw"><input type="number" id="loanRate" value="4.8" min="0" max="30" step="0.1"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label>남은 상환 기간</label>
+            <div class="iw"><input type="number" id="months" value="36" min="1" max="480" step="1"><span class="unit">개월</span></div>
+          </div>
+          <div class="f">
+            <label>중도상환수수료</label>
+            <div class="iw"><input type="number" id="feeRate" value="0.7" min="0" max="5" step="0.1"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="hint">보통 학자금·마통은 0%, 신용·주담대는 0.5~1.2% (3년 경과 시 면제)</div>
+        <div class="save-msg" id="saveMsg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💰 여윳돈 예금·적금·투자 조건</div>
+
+        <div class="presets" id="savePresets">
+          <button type="button" class="preset-btn save-p active" data-sp="deposit">🏦 정기예금</button>
+          <button type="button" class="preset-btn save-p" data-sp="installment">🐷 고금리 적금</button>
+          <button type="button" class="preset-btn save-p" data-sp="invest">📈 파킹·ETF 투자</button>
+        </div>
+
+        <div class="row-2">
+          <div class="f">
+            <label>지금 있는 여윳돈</label>
+            <div class="iw"><input type="number" id="extraCash" value="1000" min="1" step="50"><span class="unit">만원</span></div>
+          </div>
+          <div class="f">
+            <label>예금·투자 금리 (연)</label>
+            <div class="iw"><input type="number" id="saveRate" value="3.3" min="0" max="50" step="0.1"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label>이자 세금 구분</label>
+            <div class="iw">
+              <select id="taxRate">
+                <option value="15.4" selected>일반과세 (15.4%)</option>
+                <option value="9.5">세금우대 (9.5%)</option>
+                <option value="0">비과세 / ISA (0%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="f">
+            <label>이자 계산 방식</label>
+            <div class="seg seg-save" id="compoundSeg" style="margin-bottom:0;">
+              <button type="button" data-comp="simple" class="active">단리</button>
+              <button type="button" data-comp="annual">연복리</button>
+              <button type="button" data-comp="compound">월복리</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="reinvestMonthly">
+          <span><b>빚 갚고 매달 줄어든 상환액도 적금 넣기</b><br><span style="color:var(--muted);">원금 상환으로 아낀 월 부담금을 같은 금리·세율의 적금에 모았을 때 수익까지 합산해요.</span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <div class="card-title">📊 남은 기간 순이익 한눈에 비교</div>
+        <div class="bar-row" style="margin-top:0;">
+          <div class="bar-label"><span>🏦 빚 갚기 순이익 (이자 절감 − 수수료)</span><span class="mono" id="barDebtVal">0원</span></div>
+          <div class="bar-track"><div class="bar-fill d" id="barDebt" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row" style="margin-top:10px;">
+          <div class="bar-label"><span>📈 예금·적금·투자 세후 순수익</span><span class="mono" id="barSaveVal">0원</span></div>
+          <div class="bar-track"><div class="bar-fill s" id="barSave" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="side" id="sideDebt">
+          <div class="side-head">
+            <span class="side-name">🏦 빚 먼저 갚기</span>
+            <span class="badge d" id="badgeDebt">추천</span>
+          </div>
+          <div class="big d" id="debtNet">+0원</div>
+          <div class="kv"><span class="k">실제 상환 원금</span><span class="v" id="debtActualPay">0원</span></div>
+          <div class="kv"><span class="k">줄어드는 총 이자</span><span class="v good" id="debtSavedInt">0원</span></div>
+          <div class="kv"><span class="k">중도상환수수료</span><span class="v bad" id="debtFee">0원</span></div>
+          <div class="kv" id="reinvestRow" style="display:none;"><span class="k">줄어든 월액 적금이자</span><span class="v good" id="reinvestGain">+0원</span></div>
+          <div class="sep"></div>
+          <div class="kv"><span class="k">현재 월 상환액</span><span class="v" id="curMonthly">0원</span></div>
+          <div class="kv"><span class="k">상환 후 월 상환액</span><span class="v good" id="newMonthly">0원</span></div>
+          <div class="kv"><span class="k">매달 줄어드는 부담</span><span class="v good" id="monthlyDiff">0원</span></div>
+        </div>
+
+        <div class="side" id="sideSave">
+          <div class="side-head">
+            <span class="side-name">📈 예금·적금 굴리기</span>
+            <span class="badge s" id="badgeSave">대안</span>
+          </div>
+          <div class="big s" id="saveNet">+0원</div>
+          <div class="kv"><span class="k">예치 원금</span><span class="v" id="savePrincipal">0원</span></div>
+          <div class="kv"><span class="k">세전 이자·수익</span><span class="v" id="saveGross">0원</span></div>
+          <div class="kv"><span class="k">이자소득세</span><span class="v bad" id="saveTax">0원</span></div>
+          <div class="sep"></div>
+          <div class="kv"><span class="k">만기 시 총 수령액</span><span class="v" id="saveTotal">0원</span></div>
+          <div class="kv"><span class="k">실질 세후 연수익률</span><span class="v" id="saveEffRate">0%</span></div>
+        </div>
+      </div>
+
+      <div class="method-note" id="methodNote"></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ 본 계산기는 입력하신 조건을 바탕으로 원리금균등·원금균등·만기일시상환의 남은 기간 이자 절감액과 정기예금·적금·투자 수익을 추정한 결과입니다. 실제 금융기관의 일할 계산, 중도상환수수료 면제 구간, 변동금리 변경, 적금 납입 한도 등에 따라 차이가 발생할 수 있습니다.
+  </div>
+
+  <article class="guide">
+    <h2>빚 갚기와 예금·투자, 무엇을 비교해야 할까요?</h2>
+    <p>여윳돈이 생겼을 때 "대출을 먼저 갚을까, 예금에 넣어둘까"를 결정하려면 두 선택의 <strong>같은 기간·같은 금액 기준 순이익</strong>을 나란히 놓고 봐야 합니다. 빚을 갚으면 대출 금리만큼 이자가 줄고, 굴리면 예금 금리에서 세금을 뺀 만큼 남습니다. 그래서 대출 금리와 세후 예금 금리를 비교하는 것이 출발점입니다.</p>
+
+    <h3>1. 상환 방식에 따라 이자 절감액이 달라집니다</h3>
+    <ul>
+      <li><strong>원리금균등</strong>: 매달 내는 총액이 같아 초반에는 이자 비중이 큽니다. 중도상환하면 남은 달의 원리금이 바로 줄어 월 부담이 눈에 띄게 가벼워집니다.</li>
+      <li><strong>원금균등</strong>: 매달 같은 원금을 갚아 이자가 빠르게 줄어드는 구조라, 이미 총이자가 적습니다. 그만큼 중도상환으로 아낄 이자는 상대적으로 작습니다.</li>
+      <li><strong>만기일시</strong>: 원금이 만기까지 줄지 않아 이자 절감 효과가 가장 큽니다. 마이너스통장·전세대출처럼 원금을 그대로 두는 상품이라면 차이가 더 벌어집니다.</li>
+    </ul>
+
+    <h3>2. 중도상환수수료와 이자소득세를 빼야 실제 이득입니다</h3>
+    <p>중도상환수수료는 보통 대출 잔액의 0.5~1.2%(3년 경과 시 면제)이고, 학자금·마이너스통장은 0%인 경우가 많습니다. 예금 이자에는 일반과세 15.4%, 세금우대 9.5%가 붙고 비과세·ISA는 0%입니다. 이 두 가지를 반영하지 않으면 어느 쪽이 유리한지 반대로 나올 수 있습니다.</p>
+
+    <h3>3. 손익분기 금리 읽는 법</h3>
+    <p>계산기 위쪽의 <strong>손익분기 예금금리</strong>는 "예금·투자 수익률이 이 값을 넘으면 빚을 갚지 않고 굴리는 편이 낫다"는 기준선입니다. 실제로 받을 수 있는 금리가 이보다 낮다면 대출을 갚는 쪽이, 높다면 굴리는 쪽이 유리합니다. 투자 수익률은 확정값이 아니므로 손실 가능성까지 감안해 판단하세요.</p>
+  </article>
+
+  <footer>
+    <span>본 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 개인별 세무·금융 조건 및 금융기관 약관에 따라 실제 결과와 다를 수 있습니다. 정확한 확인은 해당 금융기관 안내를 참고하시기 바랍니다.</span>
+    <span>입력하신 설정은 서버에 저장되지 않고 브라우저에만 보관됩니다.</span>
+    <span><a href="../privacy.html">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_PREFIX = 'debt_vs_save_v2_';
+const FIELD_IDS = ['principal', 'loanRate', 'months', 'feeRate', 'extraCash', 'saveRate', 'taxRate'];
+
+let repayMethod = 'epi'; // 'epi' | 'ep' | 'bullet'
+let compoundMode = 'simple'; // 'simple' | 'annual' | 'compound'
+
+function fmtWon(n) {
+  const sign = n < 0 ? '-' : '';
+  const abs = Math.round(Math.abs(n));
+  if (abs >= 100000000) {
+    const eok = Math.floor(abs / 100000000);
+    const man = Math.round((abs % 100000000) / 10000);
+    return sign + eok + '억 ' + (man > 0 ? man.toLocaleString('ko-KR') + '만' : '') + '원';
+  }
+  return sign + abs.toLocaleString('ko-KR') + '원';
+}
+
+function calcLoan(P, annualRatePct, n, method) {
+  if (P <= 0 || n <= 0) return { totalInt: 0, firstMonth: 0, avgMonthDiffBase: 0 };
+  const r = (annualRatePct / 100) / 12;
+  if (r === 0) {
+    return {
+      totalInt: 0,
+      firstMonth: method === 'bullet' ? 0 : P / n
+    };
+  }
+  if (method === 'epi') {
+    const pow = Math.pow(1 + r, n);
+    const m = P * r * pow / (pow - 1);
+    return { totalInt: m * n - P, firstMonth: m };
+  }
+  if (method === 'ep') {
+    const prinPerMonth = P / n;
+    const totalInt = P * r * (n + 1) / 2;
+    const firstMonth = prinPerMonth + P * r;
+    return { totalInt, firstMonth };
+  }
+  const monthlyInt = P * r;
+  return { totalInt: monthlyInt * n, firstMonth: monthlyInt };
+}
+
+function calcSave(X, annualRatePct, n, taxPct, compMode) {
+  const grossRate = annualRatePct / 100;
+  const years = n / 12;
+  let grossInt = 0;
+  if (compMode === 'compound') {
+    grossInt = X * (Math.pow(1 + grossRate / 12, n) - 1);
+  } else if (compMode === 'annual') {
+    grossInt = X * (Math.pow(1 + grossRate, years) - 1);
+  } else {
+    grossInt = X * grossRate * years;
+  }
+  const tax = grossInt * (taxPct / 100);
+  const net = grossInt - tax;
+  return { grossInt, tax, net };
+}
+
+// Monthly installment savings interest on freed monthly cashflow
+function calcMonthlyInstallmentNet(monthlyAmt, annualRatePct, n, taxPct) {
+  if (monthlyAmt <= 0 || n <= 0) return 0;
+  const r = annualRatePct / 100;
+  // Simple installment interest formula: M * r * n*(n+1) / 24
+  const gross = monthlyAmt * r * (n * (n + 1) / 24);
+  return gross * (1 - taxPct / 100);
+}
+
+function findBreakevenSaveRate(X, debtNet, n, taxPct, compMode) {
+  if (debtNet <= 0) return 0;
+  let lo = 0, hi = 100;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    const s = calcSave(X, mid, n, taxPct, compMode).net;
+    if (s < debtNet) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function update() {
+  const P = Math.max(0, Number($('principal').value) || 0) * 10000;
+  const loanRate = Math.max(0, Number($('loanRate').value) || 0);
+  const n = Math.max(1, Math.round(Number($('months').value) || 1));
+  const feeRate = Math.max(0, Number($('feeRate').value) || 0);
+  const extraRaw = Math.max(0, Number($('extraCash').value) || 0) * 10000;
+  const saveRate = Math.max(0, Number($('saveRate').value) || 0);
+  const taxPct = Math.max(0, Number($('taxRate').value) || 0);
+  const reinvest = $('reinvestMonthly').checked;
+
+  const pay = Math.min(P, extraRaw);
+  const fee = pay * (feeRate / 100);
+
+  const before = calcLoan(P, loanRate, n, repayMethod);
+  const after = calcLoan(Math.max(0, P - pay), loanRate, n, repayMethod);
+
+  const savedInt = before.totalInt - after.totalInt;
+  const monthlyDiff = before.firstMonth - after.firstMonth;
+  const avgMonthlyDiff = repayMethod === 'ep'
+    ? (pay / n) + (pay * (loanRate / 100) / 12) * 0.5
+    : monthlyDiff;
+
+  const reinvestNet = reinvest ? calcMonthlyInstallmentNet(avgMonthlyDiff, saveRate, n, taxPct) : 0;
+  const debtNet = savedInt - fee + reinvestNet;
+
+  const saveRes = calcSave(pay, saveRate, n, taxPct, compoundMode);
+  const beRate = findBreakevenSaveRate(pay, savedInt - fee, n, taxPct, compoundMode);
+
+  const diff = debtNet - saveRes.net;
+  const debtWins = diff >= 0;
+
+  const v = $('verdict');
+  v.classList.toggle('is-save', !debtWins);
+  if (Math.abs(diff) < 5000) {
+    $('verdictTitle').innerHTML = `거의 비등해요 <span class="d">(차이 ${fmtWon(Math.abs(diff))})</span>`;
+  } else if (debtWins) {
+    $('verdictTitle').innerHTML = `<span class="d">빚 먼저 갚기</span>가 ${fmtWon(diff)} 더 이득!`;
+  } else {
+    $('verdictTitle').innerHTML = `<span class="s">예금·투자 굴리기</span>가 ${fmtWon(Math.abs(diff))} 더 이득!`;
+  }
+
+  $('verdictSub').textContent = `남은 ${n}개월 동안 ${fmtWon(pay)} 기준 비교 · ${repayMethod === 'epi' ? '원리금균등' : repayMethod === 'ep' ? '원금균등' : '만기일시상환'}`;
+  $('breakeven').innerHTML = `💡 <b>손익분기 예금금리:</b> 예금·투자 수익률이 세전 <b>연 ${beRate.toFixed(2)}%</b>를 넘어야 빚 안 갚고 굴리는 게 이득이에요. (세금 ${taxPct}% 반영)`;
+
+  $('sideDebt').classList.toggle('winner', debtWins);
+  $('sideSave').classList.toggle('winner', !debtWins);
+  $('sideSave').classList.toggle('save-w', !debtWins);
+
+  $('badgeDebt').textContent = debtWins ? '더 이득' : '대안';
+  $('badgeSave').textContent = !debtWins ? '더 이득' : '대안';
+
+  $('debtNet').textContent = (debtNet >= 0 ? '+' : '') + fmtWon(debtNet);
+  $('debtActualPay').textContent = fmtWon(pay);
+  $('debtSavedInt').textContent = fmtWon(savedInt);
+  $('debtFee').textContent = fee > 0 ? '-' + fmtWon(fee) : '0원';
+  $('reinvestRow').style.display = reinvest ? 'flex' : 'none';
+  $('reinvestGain').textContent = '+' + fmtWon(reinvestNet);
+
+  $('curMonthly').textContent = fmtWon(before.firstMonth);
+  $('newMonthly').textContent = fmtWon(after.firstMonth);
+  $('monthlyDiff').textContent = '-' + fmtWon(monthlyDiff) + '/월';
+
+  $('saveNet').textContent = '+' + fmtWon(saveRes.net);
+  $('savePrincipal').textContent = fmtWon(pay);
+  $('saveGross').textContent = fmtWon(saveRes.grossInt);
+  $('saveTax').textContent = saveRes.tax > 0 ? '-' + fmtWon(saveRes.tax) : '0원';
+  $('saveTotal').textContent = fmtWon(pay + saveRes.net);
+  const effRate = saveRate * (1 - taxPct / 100);
+  $('saveEffRate').textContent = effRate.toFixed(2) + '%';
+
+  const maxVal = Math.max(Math.abs(debtNet), saveRes.net, 1);
+  $('barDebtVal').textContent = fmtWon(debtNet);
+  $('barSaveVal').textContent = fmtWon(saveRes.net);
+  $('barDebt').style.width = Math.max(0, (debtNet / maxVal) * 100).toFixed(1) + '%';
+  $('barSave').style.width = Math.max(0, (saveRes.net / maxVal) * 100).toFixed(1) + '%';
+
+  if (repayMethod === 'epi') {
+    $('methodNote').innerHTML = `<b>원리금균등상환 특징:</b> 매달 내는 총액이 같고 초반에 이자 비중이 높아요. 중도상환하면 남은 기간 매달 내는 원리금이 바로 줄어들어 체감 여유자금이 커집니다.`;
+  } else if (repayMethod === 'ep') {
+    $('methodNote').innerHTML = `<b>원금균등상환 특징:</b> 매달 같은 원금을 갚아 이미 이자가 빠르게 줄어드는 구조예요. 같은 금리라도 만기일시·원리금균등보다 총 이자 절감 폭은 다소 작지만, 첫 달 상환 부담을 확 낮출 수 있어요.`;
+  } else {
+    $('methodNote').innerHTML = `<b>만기일시상환 특징:</b> 원금이 끝까지 안 줄어들기 때문에 중도상환 시 <b>이자 절감 효과가 3가지 방식 중 가장 큽니다.</b> 마이너스통장이나 전세대출이라면 금리 차이만큼 바로 이득이 갈려요.`;
+  }
+}
+
+document.getElementById('presets').addEventListener('click', e => {
+  const btn = e.target.closest('.preset-btn');
+  if (!btn) return;
+  document.querySelectorAll('#presets .preset-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = btn.dataset.preset;
+  if (p === 'student') {
+    repayMethod = 'epi';
+    $('principal').value = 1500;
+    $('loanRate').value = 1.7;
+    $('months').value = 48;
+    $('feeRate').value = 0;
+  } else if (p === 'credit') {
+    repayMethod = 'bullet';
+    $('principal').value = 2000;
+    $('loanRate').value = 5.5;
+    $('months').value = 24;
+    $('feeRate').value = 0;
+  } else if (p === 'mortgage') {
+    repayMethod = 'epi';
+    $('principal').value = 15000;
+    $('loanRate').value = 4.2;
+    $('months').value = 120;
+    $('feeRate').value = 0.7;
+  }
+  syncSegUI();
+  update();
+});
+
+document.getElementById('savePresets').addEventListener('click', e => {
+  const btn = e.target.closest('.preset-btn');
+  if (!btn) return;
+  document.querySelectorAll('#savePresets .preset-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const sp = btn.dataset.sp;
+  if (sp === 'deposit') {
+    $('saveRate').value = 3.3;
+    compoundMode = 'simple';
+  } else if (sp === 'installment') {
+    $('saveRate').value = 5.0;
+    compoundMode = 'simple';
+  } else if (sp === 'invest') {
+    $('saveRate').value = 6.5;
+    compoundMode = 'annual';
+  }
+  syncSegUI();
+  update();
+});
+
+function syncSegUI() {
+  document.querySelectorAll('#repaySeg button').forEach(b => {
+    b.classList.toggle('active', b.dataset.method === repayMethod);
+  });
+  document.querySelectorAll('#compoundSeg button').forEach(b => {
+    b.classList.toggle('active', b.dataset.comp === compoundMode);
+  });
+}
+
+$('repaySeg').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  repayMethod = b.dataset.method;
+  syncSegUI();
+  update();
+});
+
+$('compoundSeg').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  compoundMode = b.dataset.comp;
+  syncSegUI();
+  update();
+});
+
+FIELD_IDS.forEach(id => {
+  $(id).addEventListener('input', update);
+  $(id).addEventListener('change', update);
+});
+$('reinvestMonthly').addEventListener('change', update);
+
+function loadSaved() {
+  let loaded = false;
+  FIELD_IDS.forEach(id => {
+    const val = localStorage.getItem(STORAGE_PREFIX + id);
+    if (val !== null) {
+      $(id).value = val;
+      loaded = true;
+    }
+  });
+  const m = localStorage.getItem(STORAGE_PREFIX + 'repayMethod');
+  if (m) { repayMethod = m; loaded = true; }
+  const c = localStorage.getItem(STORAGE_PREFIX + 'compoundMode');
+  if (c) { compoundMode = c; loaded = true; }
+  const r = localStorage.getItem(STORAGE_PREFIX + 'reinvestMonthly');
+  if (r !== null) { $('reinvestMonthly').checked = (r === 'true'); loaded = true; }
+  syncSegUI();
+  if (loaded) $('saveMsg').textContent = '저장된 내 설정을 불러왔어요.';
+}
+
+$('saveBtn').addEventListener('click', () => {
+  FIELD_IDS.forEach(id => {
+    localStorage.setItem(STORAGE_PREFIX + id, $(id).value);
+  });
+  localStorage.setItem(STORAGE_PREFIX + 'repayMethod', repayMethod);
+  localStorage.setItem(STORAGE_PREFIX + 'compoundMode', compoundMode);
+  localStorage.setItem(STORAGE_PREFIX + 'reinvestMonthly', $('reinvestMonthly').checked ? 'true' : 'false');
+  $('saveMsg').textContent = '저장 완료! 다음에도 이 조건으로 바로 열려요.';
+});
+
+$('resetBtn').addEventListener('click', () => {
+  FIELD_IDS.forEach(id => localStorage.removeItem(STORAGE_PREFIX + id));
+  localStorage.removeItem(STORAGE_PREFIX + 'repayMethod');
+  localStorage.removeItem(STORAGE_PREFIX + 'compoundMode');
+  localStorage.removeItem(STORAGE_PREFIX + 'reinvestMonthly');
+  repayMethod = 'epi';
+  compoundMode = 'simple';
+  $('principal').value = 3000;
+  $('loanRate').value = 4.8;
+  $('months').value = 36;
+  $('feeRate').value = 0.7;
+  $('extraCash').value = 1000;
+  $('saveRate').value = 3.3;
+  $('taxRate').value = '15.4';
+  $('reinvestMonthly').checked = false;
+  syncSegUI();
+  update();
+  $('saveMsg').textContent = '기본값으로 초기화했어요.';
+});
+
+loadSaved();
+update();
+</script>
+</body>
+</html>
