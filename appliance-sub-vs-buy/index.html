@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>가전, 사는 게 이득일까 구독이 이득일까? | 숨은 비용·위약금 체크 계산기</title>
+<meta name="description" content="가전을 살까 구독·렌탈할까? 할인 전 기본요금, 제휴카드 실적 함정, 직접 부담할 케어·A/S, 자금 기회비용, 중도해지 위약금까지 넣어 약정 기간 총 실질 비용을 같은 기준으로 비교하고 일시불 대비 환산 할부금리까지 보여드려요.">
+<meta name="keywords" content="가전 구독 계산기, 가전 렌탈 vs 구매, 정수기 렌탈 위약금, 제휴카드 할인 함정, 가전 총소유비용, 에어컨 구독 비교, 냉장고 렌탈 계산">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가전, 사는 게 이득일까 구독이 이득일까?">
+<meta property="og:description" content="할인 전 기본요금·제휴카드 실적·케어 가치·중도해지 위약금까지 넣은 가전 구매 vs 구독 총 실질 비용 비교기">
+<meta property="og:url" content="https://tryrunon1-wq.github.io/appliance-sub-vs-buy/">
+<meta property="og:site_name" content="전·월세·카드 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="가전, 사는 게 이득일까 구독이 이득일까?">
+<meta name="twitter:description" content="가전 구매 vs 구독·렌탈, 숨은 비용과 위약금까지 넣은 총 실질 비용 비교기">
+<link rel="canonical" href="https://tryrunon1-wq.github.io/appliance-sub-vs-buy/">
+<meta name="google-adsense-account" content="ca-pub-3141919151350575">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3141919151350575" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "가전, 사는 게 이득일까 구독이 이득일까?",
+  "url": "https://tryrunon1-wq.github.io/appliance-sub-vs-buy/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "할인 전 기본요금·제휴카드 실적 할인·직접 부담 케어비·자금 기회비용·중도해지 위약금을 반영해 가전 일시불 구매와 구독·렌탈의 약정 기간 총 실질 비용을 비교하는 계산기",
+  "inLanguage": "ko"
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eff1f5;
+    --border: #dfe3eb;
+    --text: #141820;
+    --muted: #647082;
+    --buy-c: #0f766e;
+    --buy-bg: #e6f6f4;
+    --sub-c: #2563eb;
+    --sub-bg: #eff6ff;
+    --bad: #be123c;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --radius: 14px;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1217;
+      --surface: #171b22;
+      --surface-2: #202631;
+      --border: #2c3442;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --buy-c: #2dd4bf;
+      --buy-bg: #112d2b;
+      --sub-c: #60a5fa;
+      --sub-bg: #172554;
+      --bad: #fb7185;
+      --warn: #fbbf24;
+      --warn-bg: #3b2809;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  header { margin-bottom: 14px; }
+  header h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  .verdict {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-left: 5px solid var(--buy-c);
+  }
+  .verdict.is-sub { border-left-color: var(--sub-c); }
+  .verdict-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .verdict-title .b { color: var(--buy-c); }
+  .verdict-title .s { color: var(--sub-c); }
+  .verdict-sub { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .breakeven {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 780px) { .layout { grid-template-columns: 370px minmax(0, 1fr); align-items: start; } }
+  .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .save-actions { display: flex; gap: 6px; align-items: center; }
+  .btn-sm {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+  }
+  .btn-sm.primary { background: var(--buy-c); color: #fff; border-color: var(--buy-c); }
+  .save-msg { font-size: 11px; color: var(--buy-c); font-weight: 600; margin-top: 6px; min-height: 16px; }
+
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 11px; }
+  .preset-btn {
+    font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+  }
+  .preset-btn.active { background: var(--buy-bg); color: var(--buy-c); border-color: var(--buy-c); }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .row-2:last-child { margin-bottom: 0; }
+  .f { margin-bottom: 8px; }
+  .f:last-child { margin-bottom: 0; }
+  .f label { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .iw { position: relative; display: flex; align-items: center; }
+  .iw input, .iw select {
+    width: 100%;
+    padding: 8px 38px 8px 10px;
+    font-size: 13.5px;
+    font-family: var(--mono);
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+  }
+  .unit { position: absolute; right: 9px; font-size: 11px; color: var(--muted); pointer-events: none; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  .bar-row { margin-top: 8px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 8px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s; }
+  .bar-fill.b { background: var(--buy-c); }
+  .bar-fill.s { background: var(--sub-c); }
+
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .compare-grid { grid-template-columns: 1fr; } }
+  .side {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .side.winner { border-color: var(--buy-c); box-shadow: 0 0 0 1px var(--buy-c) inset; }
+  .side.winner.sub-w { border-color: var(--sub-c); box-shadow: 0 0 0 1px var(--sub-c) inset; }
+  .side-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .side-name { font-size: 14px; font-weight: 800; }
+  .badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .badge.b { background: var(--buy-bg); color: var(--buy-c); }
+  .badge.s { background: var(--sub-bg); color: var(--sub-c); }
+  .big { font-size: 20px; font-weight: 800; font-family: var(--mono); letter-spacing: -0.02em; }
+  .big.b { color: var(--buy-c); }
+  .big.s { color: var(--sub-c); }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; gap: 8px; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-family: var(--mono); font-weight: 600; text-align: right; }
+  .kv .v.bad { color: var(--bad); }
+  .kv .v.good { color: var(--buy-c); }
+  .sep { border-top: 1px dashed var(--border); margin: 2px 0; }
+
+  .warn-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--warn);
+    border-radius: var(--radius);
+    padding: 15px;
+  }
+  .warn-title { font-size: 14px; font-weight: 800; color: var(--warn); margin-bottom: 8px; }
+  .range-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .range-row input[type=range] { flex: 1; accent-color: var(--warn); }
+
+  .disclaimer {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .nav a.active { color: var(--text); font-weight: 700; border-color: var(--text); }
+
+  .guide {
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .guide h2 { font-size: 16.5px; font-weight: 700; margin-bottom: 10px; }
+  .guide h3 { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+  .guide p, .guide li { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+  .guide ul { padding-left: 18px; margin: 6px 0; }
+  .guide strong { color: var(--text); }
+
+  footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="../">🏠 월세·반전세·전세 뭐가 더 이득일까?</a>
+    <a href="../card-picking/">💳 내 신용카드, 손해보고 있진 않을까?</a>
+    <a href="../card-vs-cash/">⚖️ 현금 주면 깎아준다고? 진짜 이득일까?</a>
+    <a href="../installment-vs-lump/">🛒 일시불 vs 할부, 뭐가 더 이득일까?</a>
+    <a href="../debt-vs-save/">🏦 빚, 무조건 먼저 갚는 게 맞을까?</a>
+    <a href="../car-vs-transit/">🚗 차 사면 한 달에 진짜 얼마일까?</a>
+    <a href="./" class="active">📺 가전, 사는 게 이득일까 구독이 이득일까?</a>
+  </nav>
+
+  <header>
+    <h1>가전, 사는 게 이득일까 구독이 이득일까?</h1>
+    <p>할인 전 기본요금 · 제휴카드 실적 함정 · 케어 가치 · 중도해지 위약금까지 냉철하게 비교</p>
+  </header>
+
+  <div class="verdict" id="verdict">
+    <div class="verdict-title" id="verdictTitle">계산 중...</div>
+    <div class="verdict-sub" id="verdictSub"></div>
+    <div class="breakeven" id="breakeven"></div>
+  </div>
+
+  <div class="layout">
+    <div class="col">
+      <!-- 일시불 조건 -->
+      <div class="card">
+        <div class="card-title">
+          <span>🛒 일시불 구매 조건</span>
+          <div class="save-actions">
+            <button type="button" class="btn-sm primary" id="saveBtn">💾 내 설정 저장</button>
+            <button type="button" class="btn-sm" id="resetBtn">초기화</button>
+          </div>
+        </div>
+        <div class="presets" id="presets">
+          <button type="button" class="preset-btn active" data-p="tv">📺 TV·냉장고</button>
+          <button type="button" class="preset-btn" data-p="ac">❄️ 에어컨·세탁기</button>
+          <button type="button" class="preset-btn" data-p="water">💧 정수기·비데</button>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label>일시불 구매가</label>
+            <div class="iw"><input type="number" id="buyPrice" value="230" min="10" step="10"><span class="unit">만원</span></div>
+          </div>
+          <div class="f">
+            <label>카드 캐시백·할인</label>
+            <div class="iw"><input type="number" id="buyCashback" value="3" min="0" max="30" step="0.5"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label>직접 부담할 케어·A/S</label>
+            <div class="iw"><input type="number" id="selfCareYear" value="3" min="0" step="1"><span class="unit">만원/년</span></div>
+          </div>
+          <div class="f">
+            <label>일시불 자금 기회비용</label>
+            <div class="iw"><input type="number" id="oppRate" value="3.5" min="0" max="20" step="0.1"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="hint">케어·A/S는 구독 대신 직접 사설 세척·유상수리를 받을 때 예상되는 연평균 비용이에요.</div>
+        <div class="save-msg" id="saveMsg"></div>
+      </div>
+
+      <!-- 구독 조건 -->
+      <div class="card">
+        <div class="card-title">🔁 구독·렌탈 계약 조건</div>
+        <div class="row-2">
+          <div class="f">
+            <label>할인 전 월 기본요금</label>
+            <div class="iw"><input type="number" id="subMonthly" value="48000" min="0" step="1000"><span class="unit">원/월</span></div>
+          </div>
+          <div class="f">
+            <label>약정 기간</label>
+            <div class="iw">
+              <select id="subMonths">
+                <option value="36">36개월 (3년)</option>
+                <option value="48">48개월 (4년)</option>
+                <option value="60" selected>60개월 (5년)</option>
+                <option value="72">72개월 (6년)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label>등록비·설치비</label>
+            <div class="iw"><input type="number" id="subRegFee" value="0" min="0" step="10000"><span class="unit">원</span></div>
+          </div>
+          <div class="f">
+            <label>제휴카드 월 할인액</label>
+            <div class="iw"><input type="number" id="cardDisc" value="15000" min="0" step="1000"><span class="unit">원/월</span></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="f">
+            <label>실제 할인 적용 개월</label>
+            <div class="iw"><input type="number" id="cardDiscMonths" value="36" min="0" max="72" step="1"><span class="unit">개월</span></div>
+          </div>
+          <div class="f">
+            <label>제휴카드 연회비</label>
+            <div class="iw"><input type="number" id="cardFee" value="20000" min="0" step="5000"><span class="unit">원/년</span></div>
+          </div>
+        </div>
+        <div class="hint" id="subCalcHint" style="background:var(--surface-2); padding:8px 10px; border-radius:9px; color:var(--text); font-weight:600; margin-top:8px;"></div>
+        <div class="hint">제휴카드는 전월 실적(70~150만 원) 미달이나 프로모션 종료(보통 36개월) 후엔 할인이 끊겨요.</div>
+      </div>
+
+      <!-- 중도해지 조건 -->
+      <div class="card">
+        <div class="card-title">⚠️ 중도해지 시뮬레이션 설정</div>
+        <div class="row-2">
+          <div class="f">
+            <label>초기 해지 위약금율</label>
+            <div class="iw"><input type="number" id="penRate" value="30" min="0" max="50" step="5"><span class="unit">%</span></div>
+          </div>
+          <div class="f">
+            <label>회수비·사은품 반환</label>
+            <div class="iw"><input type="number" id="returnFee" value="15" min="0" step="1"><span class="unit">만원</span></div>
+          </div>
+        </div>
+        <div class="hint">공정위 기준은 10%지만 실제 약관은 1년 내 30% · 1~2년 20% · 2년↑ 10%로 차등 적용되는 경우가 많아요.</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <!-- 비교 그래프 (상세 카드 바로 위) -->
+      <div class="card">
+        <div class="card-title">📊 약정 기간 총 실질 부담 비교</div>
+        <div class="bar-row" style="margin-top:0;">
+          <div class="bar-label"><span>🛒 일시불 구매 총 실질 비용</span><span class="mono" id="barBuyVal">0원</span></div>
+          <div class="bar-track"><div class="bar-fill b" id="barBuy" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row" style="margin-top:10px;">
+          <div class="bar-label"><span>🔁 구독·렌탈 총 실질 비용</span><span class="mono" id="barSubVal">0원</span></div>
+          <div class="bar-track"><div class="bar-fill s" id="barSub" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 상세 비교 카드 -->
+      <div class="compare-grid">
+        <div class="side" id="sideBuy">
+          <div class="side-head">
+            <span class="side-name">🛒 일시불 구매</span>
+            <span class="badge b" id="badgeBuy">추천</span>
+          </div>
+          <div class="big b" id="buyTotal">0원</div>
+          <div class="kv"><span class="k">실제 결제금액</span><span class="v" id="buyNetPrice">0원</span></div>
+          <div class="kv"><span class="k">직접 케어·A/S 비용</span><span class="v" id="buyCare">0원</span></div>
+          <div class="kv"><span class="k">자금 기회비용(세전)</span><span class="v" id="buyOpp">0원</span></div>
+          <div class="sep"></div>
+          <div class="kv"><span class="k">월 환산 비용</span><span class="v" id="buyMonthlyEq">0원</span></div>
+        </div>
+
+        <div class="side" id="sideSub">
+          <div class="side-head">
+            <span class="side-name">🔁 구독·렌탈</span>
+            <span class="badge s" id="badgeSub">대안</span>
+          </div>
+          <div class="big s" id="subTotal">0원</div>
+          <div class="kv"><span class="k">할인 전 총 구독료</span><span class="v" id="subGross">0원</span></div>
+          <div class="kv"><span class="k">제휴카드 실제 할인</span><span class="v good" id="subDisc">-0원</span></div>
+          <div class="kv"><span class="k">등록비 + 카드 연회비</span><span class="v bad" id="subFees">0원</span></div>
+          <div class="kv"><span class="k">일시불 대비 추가비용</span><span class="v" id="subExtra">0원</span></div>
+          <div class="kv"><span class="k">환산 할부금리(연)</span><span class="v bad" id="subImpRate">0%</span></div>
+          <div class="sep"></div>
+          <div class="kv"><span class="k">체감 월 평균 비용</span><span class="v" id="subMonthlyEq">0원</span></div>
+        </div>
+      </div>
+
+      <!-- 중도해지 위약금 카드 -->
+      <div class="warn-card">
+        <div class="warn-title">🚨 만약 중간에 해지하면? (독소조항 체크)</div>
+        <div class="kv"><span class="k">해지 시점: <b class="mono" id="cancelMonthTxt">12개월</b> 사용 후</span><span class="v" id="remainMonthsTxt">잔여 48개월</span></div>
+        <div class="range-row">
+          <input type="range" id="cancelMonth" min="1" max="59" value="12">
+        </div>
+        <div class="kv"><span class="k">예상 총 해약금 (실제 약관 기준)</span><span class="v bad" id="cancelActual">0원</span></div>
+        <div class="kv"><span class="k">공정위 기준(10%) 대비 초과 부담</span><span class="v" id="cancelDiff">0원</span></div>
+        <div class="hint" id="cancelNote">위약금은 제휴카드 할인을 받기 전 '기본 월 요금' 기준으로 계산돼요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ 본 계산기는 입력하신 조건을 바탕으로 일시불 구매와 가전 구독·렌탈의 총 실질 비용 및 중도해지 위약금을 비교한 추정치입니다. 특정 기업의 실제 약관, 무상 A/S 범위, 제휴카드 전월실적 제외 항목, 단종 부품 보유 기준 등에 따라 차이가 발생할 수 있습니다.
+  </div>
+
+  <article class="guide">
+    <h2>가전, 살까 구독할까 — 무엇을 같은 기준으로 놓고 봐야 할까요?</h2>
+    <p>가전 매장에서 비교하는 숫자는 보통 두 개입니다. 살 때의 <strong>판매가</strong>와 구독할 때의 <strong>월 요금</strong>. 그런데 이 둘은 기간도, 포함된 서비스도, 위험 부담도 서로 다릅니다. 그래서 "월 4만 원이면 5년에 240만 원이니 230만 원짜리를 사는 게 낫다"처럼 단순 곱셈으로 결론을 내리면 실제로는 반대로 뒤집히는 경우가 흔합니다. 이 계산기는 양쪽을 <strong>같은 약정 기간의 총 실질 비용</strong>으로 환산해 나란히 놓습니다.</p>
+
+    <h3>1. 구독료에는 숫자 세 개가 겹쳐 있습니다</h3>
+    <ul>
+      <li><strong>할인 전 기본요금</strong> — 광고에 크게 적힌 월 요금은 제휴카드 할인을 뺀 금액입니다. 할인이 끝나면 이 금액으로 돌아갑니다.</li>
+      <li><strong>제휴카드 할인액과 실제 적용 개월</strong> — 월 1만~2만 원 할인은 보통 전월 실적 조건이 붙고, 프로모션 기간(흔히 36개월)까지만 유지됩니다. 약정이 60개월이면 남은 24개월은 할인 없이 냅니다. 할인을 받으려고 만든 카드의 <strong>연회비</strong>도 함께 나가는 돈입니다.</li>
+      <li><strong>등록비·설치비</strong> — 첫 달에 한 번 붙는 비용입니다. 월 요금만 보면 놓치기 쉽습니다.</li>
+    </ul>
+    <p>여기에 <strong>중도해지 위약금</strong>이 얹힙니다. 이사·결혼·이직처럼 3~6년 안에 생활이 바뀔 가능성이 있다면, 약정 기간의 총액보다 "중간에 나올 때 얼마를 더 내는가"가 실제 의사결정을 좌우합니다.</p>
+
+    <h3>2. 구매 쪽에서 빠뜨리기 쉬운 비용</h3>
+    <ul>
+      <li><strong>직접 부담할 케어·A/S</strong> — 구독은 방문 점검·세척·수리가 월 요금에 포함되지만, 구매는 필요할 때 유상으로 부릅니다. 정수기·비데처럼 필터 교체와 주기적 세척이 필요한 제품은 연 10만~20만 원대, TV·냉장고처럼 고장이 드문 제품은 연 몇만 원 수준으로 잡는 경우가 많습니다. 제품 성격에 따라 이 숫자가 결론을 바꿉니다.</li>
+      <li><strong>자금 기회비용</strong> — 목돈을 쓰면 그 돈을 다른 곳에 굴렸을 수익을 포기합니다. 반대로 구독은 목돈을 남겨두는 대신 매달 현금이 나갑니다.</li>
+      <li><strong>잔존가치</strong> — 구매한 제품은 몇 년 뒤 중고로 팔 수 있고, 약정이 끝난 구독 제품은 보통 반납합니다. 이 계산기는 보수적으로 잔존가치를 0으로 두고 비교합니다. 실제로 되팔 계획이 있다면 구매 쪽이 계산보다 유리해집니다.</li>
+    </ul>
+
+    <h3>3. 중도해지 위약금은 어떤 기준으로 계산되나요?</h3>
+    <p>가전 렌탈·구독의 해지 위약금은 대체로 <strong>남은 기간의 기본 월 요금 × 위약금율</strong>에 회수비·사은품 반환액을 더한 구조입니다. 기준이 되는 건 할인을 받은 실지불 요금이 아니라 <strong>할인 전 기본요금</strong>인 경우가 많아, 할인 폭이 컸던 계약일수록 해지 시 부담이 커집니다. 표준약관·소비자분쟁해결기준이 제시하는 수준은 잔여 요금의 10% 선이지만, 실제 약관에는 사용 기간에 따라 1년 내 30% · 1~2년 20% · 2년 이후 10%처럼 차등을 두는 사례가 적지 않습니다. 계약 전에 <strong>해지 시점별 위약금 표</strong>를 꼭 확인하세요. 아래 슬라이더로 사용 개월을 바꿔 보면 그 차이가 바로 보입니다.</p>
+
+    <h3>4. 결과를 읽는 법</h3>
+    <ul>
+      <li><strong>환산 할부금리</strong>는 구독 총액에서 케어 비용을 뺀 금액을, 일시불로 냈다면 지불했을 금액과 비교해 "연 몇 %짜리 할부를 쓰는 셈인지" 보여줍니다. 이 숫자가 마이너스이거나 0에 가까우면 구독이 사실상 무이자에 가깝다는 뜻입니다.</li>
+      <li><strong>월 환산 비용</strong>은 총액을 개월 수로 나눈 값입니다. 통장에서 실제로 빠져나가는 금액과는 다르니, 생활비 계획은 구독 쪽 '체감 월 평균 비용'과 함께 보세요.</li>
+      <li>프리셋(TV·냉장고 / 에어컨·세탁기 / 정수기·비데)은 흔한 조건을 넣어 둔 출발점일 뿐입니다. 본인 견적서의 숫자로 바꿔 두 번, 세 번 계산해 보세요. 제휴카드 할인 개월과 위약금율을 바꾸는 것만으로 승자가 뒤집히는 경우가 많습니다.</li>
+    </ul>
+    <p>마지막으로, 계산 결과는 "얼마인지"를 알려줄 뿐 "무엇이 맞는지"를 정해주지 않습니다. 설치·철거의 번거로움, 고장 시 대응 속도, 제품을 오래 쓰고 싶은 마음처럼 숫자로 환산되지 않는 부분은 따로 판단하시면 됩니다.</p>
+  </article>
+
+  <footer>
+    <span>본 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 약관·프로모션 조건·무상 A/S 범위·제휴카드 전월실적 기준에 따라 달라질 수 있습니다. 정확한 조건은 해당 판매점·렌탈 업체·카드사 안내를 확인하시기 바랍니다.</span>
+    <span>입력하신 설정은 서버에 저장되지 않고 브라우저에만 보관됩니다.</span>
+    <span><a href="../privacy.html">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_PREFIX = 'appliance_sub_v1_';
+const FIELD_IDS = [
+  'buyPrice','buyCashback','selfCareYear','oppRate',
+  'subMonthly','subMonths','subRegFee','cardDisc','cardDiscMonths','cardFee',
+  'penRate','returnFee','cancelMonth'
+];
+
+function fmtWon(n) {
+  const sign = n < 0 ? '-' : '';
+  const abs = Math.round(Math.abs(n));
+  if (abs >= 10000) {
+    const man = Math.round(abs / 10000);
+    return sign + man.toLocaleString('ko-KR') + '만 원';
+  }
+  return sign + abs.toLocaleString('ko-KR') + '원';
+}
+
+function fmtExact(n) {
+  return Math.round(n).toLocaleString('ko-KR') + '원';
+}
+
+// Approximate annual interest rate implied by paying `monthly` for `n` months instead of `pv`
+function impliedAnnualRate(pv, totalPaid, n) {
+  if (pv <= 0 || totalPaid <= pv || n <= 0) return 0;
+  const monthly = totalPaid / n;
+  let lo = 0, hi = 1.0;
+  for (let i = 0; i < 40; i++) {
+    const r = (lo + hi) / 2;
+    const mr = r / 12;
+    const calcPv = mr === 0 ? monthly * n : monthly * (1 - Math.pow(1 + mr, -n)) / mr;
+    if (calcPv > pv) lo = r;
+    else hi = r;
+  }
+  return ((lo + hi) / 2) * 100;
+}
+
+function update() {
+  const buyPrice = Math.max(0, Number($('buyPrice').value) || 0) * 10000;
+  const buyCashback = Math.max(0, Number($('buyCashback').value) || 0) / 100;
+  const selfCareYear = Math.max(0, Number($('selfCareYear').value) || 0) * 10000;
+  const oppRate = Math.max(0, Number($('oppRate').value) || 0) / 100;
+
+  const subMonthly = Math.max(0, Number($('subMonthly').value) || 0);
+  const subMonths = Math.max(1, Number($('subMonths').value) || 60);
+  const years = subMonths / 12;
+  const subRegFee = Math.max(0, Number($('subRegFee').value) || 0);
+  const cardDisc = Math.max(0, Number($('cardDisc').value) || 0);
+  const cardDiscMonths = Math.min(subMonths, Math.max(0, Number($('cardDiscMonths').value) || 0));
+  const cardFee = Math.max(0, Number($('cardFee').value) || 0);
+
+  // Clamp cancelMonth slider
+  $('cancelMonth').max = Math.max(1, subMonths - 1);
+  if (Number($('cancelMonth').value) >= subMonths) $('cancelMonth').value = Math.max(1, subMonths - 1);
+  const cancelM = Number($('cancelMonth').value);
+
+  // Buy total
+  const buyNetPrice = buyPrice * (1 - buyCashback);
+  const buyCare = selfCareYear * years;
+  // Opportunity cost on buyNetPrice minus monthly equivalent cashflow
+  const buyOpp = (buyNetPrice * 0.5) * oppRate * years;
+  const buyTotal = buyNetPrice + buyCare + buyOpp;
+
+  // Sub total
+  const subGross = subMonthly * subMonths;
+  const subDiscTotal = cardDisc * cardDiscMonths;
+  const cardFeeTotal = cardDiscMonths > 0 ? cardFee * Math.ceil(cardDiscMonths / 12) : 0;
+  const subFees = subRegFee + cardFeeTotal;
+  const subTotal = subGross - subDiscTotal + subFees;
+  $('subCalcHint').innerHTML = `📌 할인 전 총액: <span class="mono">${fmtExact(subMonthly)} × ${subMonths}개월 = <b>${fmtExact(subGross)}</b></span><br><span style="color:var(--muted); font-weight:500;">(카드 할인 반영 실부담 총액: ${fmtExact(subTotal)})</span>`;
+
+  const diff = subTotal - buyTotal;
+  const buyWins = diff >= 0;
+
+  const impRate = impliedAnnualRate(buyNetPrice, subTotal - buyCare, subMonths);
+
+  // Verdict
+  const v = $('verdict');
+  v.classList.toggle('is-sub', !buyWins);
+  if (Math.abs(diff) < 30000) {
+    $('verdictTitle').innerHTML = `거의 비슷해요 <span class="b">(차이 ${fmtWon(Math.abs(diff))})</span>`;
+  } else if (buyWins) {
+    $('verdictTitle').innerHTML = `<span class="b">일시불 구매</span>가 ${fmtWon(diff)} 더 저렴해요!`;
+  } else {
+    $('verdictTitle').innerHTML = `<span class="s">구독·렌탈</span>이 ${fmtWon(Math.abs(diff))} 더 유리해요!`;
+  }
+  $('verdictSub').textContent = `${years}년(${subMonths}개월) 기준 · 제휴카드 할인 ${cardDiscMonths}개월 적용 반영`;
+  $('breakeven').innerHTML = impRate > 0
+    ? `💡 <b>실질 할부 이자 환산:</b> 구독 총액(케어 제외)은 일시불 대비 <b>연 ${impRate.toFixed(1)}%</b> 할부 이자를 내는 셈이에요.`
+    : `💡 제휴카드 할인을 끝까지 다 받으면 일시불보다 총 현금 지출이 낮아져요.`;
+
+  // Bars
+  const maxB = Math.max(buyTotal, subTotal, 1);
+  $('barBuyVal').textContent = fmtExact(buyTotal);
+  $('barSubVal').textContent = fmtExact(subTotal);
+  $('barBuy').style.width = ((buyTotal / maxB) * 100).toFixed(1) + '%';
+  $('barSub').style.width = ((subTotal / maxB) * 100).toFixed(1) + '%';
+
+  // Side cards
+  $('sideBuy').className = 'side' + (buyWins ? ' winner' : '');
+  $('sideSub').className = 'side' + (!buyWins ? ' winner sub-w' : '');
+  $('badgeBuy').textContent = buyWins ? '더 저렴' : `+${fmtWon(buyTotal - subTotal)}`;
+  $('badgeSub').textContent = !buyWins ? '더 저렴' : `+${fmtWon(subTotal - buyTotal)}`;
+
+  $('buyTotal').textContent = fmtWon(buyTotal);
+  $('buyNetPrice').textContent = fmtExact(buyNetPrice);
+  $('buyCare').textContent = fmtExact(buyCare);
+  $('buyOpp').textContent = fmtExact(buyOpp);
+  $('buyMonthlyEq').textContent = fmtExact(buyTotal / subMonths) + '/월';
+
+  $('subTotal').textContent = fmtWon(subTotal);
+  $('subGross').textContent = fmtExact(subGross);
+  $('subDisc').textContent = '-' + fmtExact(subDiscTotal);
+  $('subFees').textContent = fmtExact(subFees);
+  const extraVsBuy = subTotal - buyNetPrice;
+  $('subExtra').textContent = (extraVsBuy >= 0 ? '+' : '') + fmtExact(extraVsBuy);
+  $('subImpRate').textContent = impRate > 0 ? `연 ${impRate.toFixed(1)}%` : '0% (이득)';
+  $('subMonthlyEq').textContent = fmtExact(subTotal / subMonths) + '/월';
+
+  // Cancellation penalty simulation
+  const remainM = Math.max(0, subMonths - cancelM);
+  const basePenRate = Math.max(0, Number($('penRate').value) || 0) / 100;
+  // Step down if user enters standard 30% -> 20% (13~24m) -> 10% (25m+)
+  let appliedRate = basePenRate;
+  if (basePenRate >= 0.25) {
+    if (cancelM > 24) appliedRate = 0.10;
+    else if (cancelM > 12) appliedRate = 0.20;
+  }
+  const returnFee = Math.max(0, Number($('returnFee').value) || 0) * 10000;
+  const remainGross = subMonthly * remainM;
+  const actualPen = remainGross * appliedRate + returnFee;
+  const ftcPen = remainGross * 0.10 + returnFee;
+
+  $('cancelMonthTxt').textContent = `${cancelM}개월`;
+  $('remainMonthsTxt').textContent = `잔여 ${remainM}개월`;
+  $('cancelActual').textContent = fmtExact(actualPen) + ` (${(appliedRate * 100).toFixed(0)}%)`;
+  $('cancelDiff').textContent = actualPen > ftcPen ? `+${fmtExact(actualPen - ftcPen)}` : '0원';
+}
+
+$('presets').addEventListener('click', e => {
+  const b = e.target.closest('.preset-btn'); if (!b) return;
+  document.querySelectorAll('#presets .preset-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const p = b.dataset.p;
+  if (p === 'tv') {
+    $('buyPrice').value = 230; $('selfCareYear').value = 3; $('subMonthly').value = 38000;
+    $('subMonths').value = '72'; $('cardDisc').value = 15000; $('cardDiscMonths').value = 36;
+  } else if (p === 'ac') {
+    $('buyPrice').value = 330; $('selfCareYear').value = 15; $('subMonthly').value = 81000;
+    $('subMonths').value = '60'; $('cardDisc').value = 18000; $('cardDiscMonths').value = 36;
+  } else if (p === 'water') {
+    $('buyPrice').value = 120; $('selfCareYear').value = 18; $('subMonthly').value = 29000;
+    $('subMonths').value = '60'; $('cardDisc').value = 13000; $('cardDiscMonths').value = 36;
+  }
+  update();
+});
+
+FIELD_IDS.forEach(id => {
+  $(id).addEventListener('input', update);
+  $(id).addEventListener('change', update);
+});
+
+function loadSaved() {
+  let loaded = false;
+  FIELD_IDS.forEach(id => {
+    const v = localStorage.getItem(STORAGE_PREFIX + id);
+    if (v !== null) { $(id).value = v; loaded = true; }
+  });
+  if (loaded) $('saveMsg').textContent = '저장된 내 설정을 불러왔어요.';
+}
+
+$('saveBtn').addEventListener('click', () => {
+  FIELD_IDS.forEach(id => localStorage.setItem(STORAGE_PREFIX + id, $(id).value));
+  $('saveMsg').textContent = '저장 완료! 다음에도 이 조건으로 열려요.';
+});
+
+$('resetBtn').addEventListener('click', () => {
+  FIELD_IDS.forEach(id => localStorage.removeItem(STORAGE_PREFIX + id));
+  $('buyPrice').value = 230; $('buyCashback').value = 3; $('selfCareYear').value = 3; $('oppRate').value = 3.5;
+  $('subMonthly').value = 48000; $('subMonths').value = '60'; $('subRegFee').value = 0;
+  $('cardDisc').value = 15000; $('cardDiscMonths').value = 36; $('cardFee').value = 20000;
+  $('penRate').value = 30; $('returnFee').value = 15; $('cancelMonth').value = 12;
+  update();
+  $('saveMsg').textContent = '기본값으로 초기화했어요.';
+});
+
+loadSaved();
+update();
+</script>
+</body>
+</html>
