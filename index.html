@@ -266,10 +266,32 @@
     border: 1px solid var(--border);
   }
   .site-nav a.active { color: var(--text); font-weight: 700; border-color: var(--accent); }
+
+  .brand-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .brand-title {
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--text, #141820);
+  }
+  .feedback { margin: 0; }
+  .feedback a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted, #647082);
+    text-decoration: none; padding: 5px 10px; border-radius: 8px;
+    background: var(--surface, #fff); border: 1px dashed var(--border, #dfe3eb);
+  }
+  .feedback a:hover { color: var(--text, #141820); border-color: var(--text, #141820); }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="brand-bar">
+    <div class="brand-title">사소할지 몰라도 손해보고 살지 않는 계산기</div>
+    <div class="feedback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfVKwjfLgsCefYdIo4NS2GfMMKYyxQSLb7iUzKFVCflTs-ugA/viewform" target="_blank" rel="noopener">💬 불편한 점 · 기능 개선 · 추가하고 싶은 계산기를 알려주세요</a></div>
+  </div>
+
   <nav class="site-nav">
     <a href="./" class="active">🏠 월세·반전세·전세 뭐가 더 이득일까?</a>
     <a href="card-picking/">💳 내 신용카드, 손해보고 있진 않을까?</a>
