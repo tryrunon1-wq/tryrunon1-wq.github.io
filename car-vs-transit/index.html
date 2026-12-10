@@ -280,7 +280,7 @@
 
   <header>
     <h1>차 사면 한 달에 진짜 얼마일까?</h1>
-    <p>자차(할부·감가·세금·기회비용·주유할인) vs 쏘카·렌트·리스 vs 대중교통+택시 월 실질 비용 비교</p>
+    <p>자차(할부·감가·세금·기회비용·주유할인) vs 단기렌트(쏘카 등)·리스 vs 대중교통+택시 월 실질 비용 비교</p>
   </header>
 
   <div class="verdict" id="verdict">
@@ -441,17 +441,17 @@
         </div>
       </div>
 
-      <!-- 3. 쏘카/렌트/리스 조건 -->
+      <!-- 3. 단기렌트/렌트/리스 조건 -->
       <div class="card">
-        <div class="card-title">🚙 쏘카·카셰어링 vs 렌트·리스·구독</div>
+        <div class="card-title">🚙 단기렌트(쏘카 등) vs 장기렌트·리스·구독</div>
         <div class="seg rent-seg" id="rentModeSeg">
-          <button type="button" data-rm="socar" class="active">쏘카 (단기 이용)</button>
+          <button type="button" data-rm="socar" class="active">단기렌트(쏘카 등)</button>
           <button type="button" data-rm="lease">장기렌트·리스·구독</button>
         </div>
         <div id="socarBox">
           <div class="row-2">
             <div class="f">
-              <label>월 카셰어링 횟수</label>
+              <label>월 단기렌트 횟수</label>
               <div class="iw"><input type="number" id="socarCount" value="4" min="0" step="1"><span class="unit">회</span></div>
             </div>
             <div class="f">
@@ -465,7 +465,7 @@
               <div class="iw"><input type="number" id="socarKm" value="80" min="0" step="10"><span class="unit">km</span></div>
             </div>
             <div class="f">
-              <label>쏘카 유종별 주행요금</label>
+              <label>유종별 주행요금</label>
               <div class="iw">
                 <select id="socarFuelType">
                   <option value="200" selected>일반 휘발유 (200원/km)</option>
@@ -488,7 +488,7 @@
             </div>
           </div>
           <div class="f">
-            <label>쏘카 패스 등 구독료 (월)</label>
+            <label>패스·멤버십 구독료 (월)</label>
             <div class="iw"><input type="number" id="socarSub" value="0" min="0" step="0.5"><span class="unit">만원</span></div>
           </div>
           <div class="hint">1회 총 주행요금 = 주행거리 × km당 요금으로 자동 합산돼요.</div>
@@ -548,7 +548,7 @@
           <div class="bar-track"><div class="bar-fill c" id="barCar" style="width:0%"></div></div>
         </div>
         <div class="bar-row" style="margin-top:10px;">
-          <div class="bar-label"><span id="barRentLabel">🚙 쏘카·카셰어링 월 비용</span><span class="mono" id="barRentVal">0원</span></div>
+          <div class="bar-label"><span id="barRentLabel">🚙 단기렌트(쏘카 등) 월 비용</span><span class="mono" id="barRentVal">0원</span></div>
           <div class="bar-track"><div class="bar-fill r" id="barRent" style="width:0%"></div></div>
         </div>
         <div class="bar-row" style="margin-top:10px;">
@@ -577,7 +577,7 @@
 
         <div class="side" id="sideRent">
           <div class="side-head">
-            <span class="side-name" id="rentTitle">🚙 쏘카 병행</span>
+            <span class="side-name" id="rentTitle">🚙 단기렌트(쏘카 등)</span>
             <span class="badge r" id="badgeRent">-</span>
           </div>
           <div class="big r" id="rentMonthlyTotal">0원</div>
@@ -624,8 +624,8 @@
       <li><strong>정비·소모품</strong>: 엔진오일·타이어·브레이크·보험료 할증까지 평균으로 잡으면 월 5~10만 원입니다.</li>
     </ul>
 
-    <h3>2. 쏘카·렌트·택시와 비교하는 방법</h3>
-    <p>차가 필요한 날이 한 달에 4~8번이라면 <strong>카셰어링</strong>이 유리한 경우가 많습니다. 대여료에 주행요금(km당 80~200원)이 붙는 구조라 주행거리가 길수록 자차와의 격차가 줄어듭니다. 반대로 매일 출퇴근에 차를 써야 한다면 <strong>장기렌트·리스·구독</strong>이 현실적입니다. 월 납입금에 보험·자동차세가 포함되는 대신 감가상각 위험을 업체가 가져갑니다.</p>
+    <h3>2. 단기렌트(쏘카 등), 렌트·택시와 비교하는 방법</h3>
+    <p>차가 필요한 날이 한 달에 4~8번이라면 <strong>단기렌트(쏘카 등)</strong>가 유리한 경우가 많습니다. 대여료에 주행요금(km당 80~200원)이 붙는 구조라 주행거리가 길수록 자차와의 격차가 줄어듭니다. 반대로 매일 출퇴근에 차를 써야 한다면 <strong>장기렌트·리스·구독</strong>이 현실적입니다. 월 납입금에 보험·자동차세가 포함되는 대신 감가상각 위험을 업체가 가져갑니다.</p>
     <p>출퇴근이 대중교통으로 가능한 거리라면 <strong>대중교통 + 택시</strong> 조합을 꼭 넣어 보세요. 계산기 위쪽의 <strong>택시 손익분기점</strong>은 "대중교통을 타면서 한 달에 택시를 몇 번까지 타야 자차 유지비보다 싸지는지"를 보여줍니다. 대부분 도시 거주 직장인은 이 숫자가 생각보다 큽니다.</p>
 
     <h3>3. 결과를 읽을 때 주의할 점</h3>
@@ -637,7 +637,7 @@
   </article>
 
   <footer>
-    <span>본 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 중고차 시세·지역별 세율·보험료·카셰어링 요금에 따라 달라질 수 있습니다. 정확한 조건은 해당 판매점·보험사·렌터카 업체 안내를 확인하시기 바랍니다.</span>
+    <span>본 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 중고차 시세·지역별 세율·보험료·단기렌트 요금에 따라 달라질 수 있습니다. 정확한 조건은 해당 판매점·보험사·렌터카 업체 안내를 확인하시기 바랍니다.</span>
     <span>입력하신 설정은 서버에 저장되지 않고 브라우저에만 보관됩니다.</span>
     <span><a href="../privacy.html">개인정보처리방침</a></span>
   </footer>
@@ -792,8 +792,8 @@ function update() {
     const st = Math.max(0, Number($('socarTransit').value) || 0) * 10000;
     const ss = Math.max(0, Number($('socarSub').value) || 0) * 10000;
     rentTotal = sc + sFuel + st + ss;
-    $('rentTitle').textContent = '🚙 쏘카 병행';
-    $('barRentLabel').textContent = '🚙 쏘카·카셰어링 월 비용';
+    $('rentTitle').textContent = '🚙 단기렌트(쏘카 등)';
+    $('barRentLabel').textContent = '🚙 단기렌트(쏘카 등) 월 비용';
     $('rentRow1K').textContent = '월 대여·보험·구독';
     $('rentRow1V').textContent = fmtExact(sc + ss);
     $('rentRow2K').textContent = '주행·연료요금';
@@ -823,7 +823,7 @@ function update() {
   // Winner
   const options = [
     { id: 'car', name: '자차 소유', val: carTotal },
-    { id: 'rent', name: rentMode === 'socar' ? '쏘카·카셰어링' : '렌트·리스·구독', val: rentTotal },
+    { id: 'rent', name: rentMode === 'socar' ? '단기렌트(쏘카 등)' : '렌트·리스·구독', val: rentTotal },
     { id: 'pub', name: '대중교통+택시', val: pubTotal }
   ].sort((a, b) => a.val - b.val);
 
