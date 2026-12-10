@@ -690,6 +690,7 @@ $('resetBtn').addEventListener('click', () => {
   $('subMonthly').value = 48000; $('subMonths').value = '60'; $('subRegFee').value = 0;
   $('cardDisc').value = 15000; $('cardDiscMonths').value = 36; $('cardFee').value = 20000;
   $('penRate').value = 30; $('returnFee').value = 15; $('cancelMonth').value = 12;
+  document.querySelectorAll('#presets .preset-btn').forEach(x => x.classList.toggle('active', x.dataset.p === 'tv'));
   update();
   $('saveMsg').textContent = '기본값으로 초기화했어요.';
 });
