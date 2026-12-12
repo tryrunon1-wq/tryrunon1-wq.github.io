@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문의하기 | 사소할지 몰라도 손해보고 살지 않는 계산기</title>
+<meta name="description" content="계산기 오류 제보, 기능 개선 요청, 새 계산기 제안을 보내주세요. 문의 폼과 운영자 이메일(tryrunon1@gmail.com), 응답·처리 안내를 확인할 수 있습니다.">
+<meta name="keywords" content="계산기 문의, 오류 제보, 기능 개선 요청, 계산기 제안, 손해보고 살지 않는 계산기">
+<meta property="og:type" content="website">
+<meta property="og:title" content="문의하기 | 사소할지 몰라도 손해보고 살지 않는 계산기">
+<meta property="og:description" content="오류 제보·기능 개선·새 계산기 제안을 보내주세요.">
+<meta name="google-adsense-account" content="ca-pub-3141919151350575">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3141919151350575" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eff1f5;
+    --border: #dfe3eb;
+    --text: #141820;
+    --muted: #647082;
+    --accent: #181c17;
+    --brand: #166534;
+    --brand-bg: #eaf5ee;
+    --radius: 14px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1217;
+      --surface: #171b22;
+      --surface-2: #202631;
+      --border: #2c3442;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #eef1ec;
+      --brand: #6ee79c;
+      --brand-bg: #132a1c;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px 16px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .brand-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .brand-title {
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .brand-title a { color: inherit; text-decoration: none; }
+  .feedback { margin: 0; }
+  .feedback a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    text-decoration: none; padding: 5px 10px; border-radius: 8px;
+    background: var(--surface); border: 1px dashed var(--border);
+  }
+  .feedback a:hover { color: var(--text); border-color: var(--text); }
+
+  .site-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; font-size: 12.5px; }
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .site-nav a:hover { color: var(--text); border-color: var(--text); }
+
+  .page-head { margin-bottom: 18px; }
+  .page-head h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .page-head p { font-size: 13.5px; color: var(--muted); margin-top: 6px; max-width: 720px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .card > h2 {
+    font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .card > h2 .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; margin-right: 7px; border-radius: 7px;
+    background: var(--brand-bg); color: var(--brand);
+    font-size: 12px; font-weight: 800; vertical-align: 2px;
+  }
+  .card h3 { font-size: 14px; font-weight: 700; margin: 14px 0 4px; }
+  .card p { font-size: 13.5px; color: var(--muted); }
+  .card p + p { margin-top: 8px; }
+  .card strong { color: var(--text); font-weight: 700; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 5px; }
+  .card a.inline { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  .cta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+    background: var(--brand-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 14px 0 4px;
+  }
+  .cta-text { font-size: 13px; color: var(--text); font-weight: 600; line-height: 1.55; }
+  .cta-text span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 14px; font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 10px;
+    white-space: nowrap;
+    transition: opacity .15s;
+  }
+  .btn:hover { opacity: .85; }
+  @media (prefers-color-scheme: dark) { .btn { color: #141820; } }
+
+  .mail-box {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .mail-box .label { font-size: 12px; color: var(--muted); }
+  .mail-box .addr { font-size: 15px; font-weight: 800; font-family: var(--mono); letter-spacing: -0.01em; }
+  .mail-box a.btn-sm {
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none;
+    font-size: 12.5px; font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 13px; border-radius: 8px;
+  }
+  .mail-box a.btn-sm:hover { border-color: var(--text); }
+
+  .note {
+    margin-top: 10px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .note b { color: var(--text); }
+
+  footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand-bar">
+    <div class="brand-title"><a href="../">사소할지 몰라도 손해보고 살지 않는 계산기</a></div>
+    <div class="feedback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfVKwjfLgsCefYdIo4NS2GfMMKYyxQSLb7iUzKFVCflTs-ugA/viewform" target="_blank" rel="noopener">💬 불편한 점 · 기능 개선 · 추가하고 싶은 계산기를 알려주세요</a></div>
+  </div>
+
+  <nav class="site-nav">
+    <a href="../">🏠 월세·반전세·전세 뭐가 더 이득일까?</a>
+    <a href="../card-picking/">💳 신용카드 실적 혜택, 손해보고 있진 않을까?</a>
+    <a href="../card-vs-cash/">⚖️ 현금 주면 깎아준다고? 진짜 이득일까?</a>
+    <a href="../installment-vs-lump/">🛒 일시불 vs 할부, 뭐가 더 이득일까?</a>
+    <a href="../debt-vs-save/">🏦 빚, 무조건 먼저 갚는 게 맞을까?</a>
+    <a href="../car-vs-transit/">🚗 차 사면 한 달에 진짜 얼마일까?</a>
+    <a href="../appliance-sub-vs-buy/">📺 가전, 사는 게 이득일까 구독이 이득일까?</a>
+    <a href="../mvno-vs-carrier/">📱 휴대폰 살 때 자급제+알뜰폰 vs 성지·약정, 진짜 뭐가 쌀까?</a>
+  </nav>
+
+  <header class="page-head">
+    <h1>문의하기</h1>
+    <p>계산기 오류 제보, 기능 개선 요청, 새 계산기 제안을 받고 있습니다. 아래 폼이나 이메일로 편하게 보내 주세요.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2><span class="n">1</span>문의 폼으로 보내기</h2>
+      <p>가장 빠른 방법입니다. 아래 버튼을 누르면 문의 폼이 새 창으로 열립니다.</p>
+      <div class="cta">
+        <div class="cta-text">
+          💬 문의 · 건의사항 보내기
+          <span>오류 제보 · 기능 개선 · 새 계산기 제안 · 기타 문의</span>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfVKwjfLgsCefYdIo4NS2GfMMKYyxQSLb7iUzKFVCflTs-ugA/viewform" target="_blank" rel="noopener">문의 폼 열기 →</a>
+      </div>
+      <div class="note">
+        <b>참고</b> — 문의 폼은 Google Forms로 운영됩니다. 폼에 작성한 내용과(선택 시) 회신용 이메일은 답변 목적으로만 사용되며, Google의 개인정보 처리 방침이 함께 적용됩니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span>이메일로 보내기</h2>
+      <p>파일이나 화면 캡처를 함께 보내고 싶다면 이메일이 편합니다.</p>
+      <div class="mail-box">
+        <div>
+          <div class="label">운영자 이메일</div>
+          <div class="addr">tryrunon1@gmail.com</div>
+        </div>
+        <a class="btn-sm" href="mailto:tryrunon1@gmail.com?subject=%5B%EA%B3%84%EC%82%B0%EA%B8%B0%20%EB%AC%B8%EC%9D%98%5D%20">✉️ 메일 쓰기</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span>이렇게 보내주시면 빨리 확인할 수 있어요</h2>
+      <ul>
+        <li><strong>오류 제보</strong> — 문제가 생긴 계산기 이름과 페이지 주소, 입력한 값(예: 연봉 4,000만 원, 보증금 2억 원), 화면에 나온 결과, 기대했던 결과를 적어 주세요.</li>
+        <li><strong>기능 개선</strong> — 불편했던 점과 원하는 동작을 구체적으로 알려 주시면 반영하기 쉽습니다.</li>
+        <li><strong>새 계산기 제안</strong> — 어떤 선택을 비교하고 싶은지, 그 선택에 어떤 비용·혜택이 붙는지 적어 주세요.</li>
+        <li><strong>광고·저작권 관련</strong> — 문제가 되는 페이지 주소와 내용을 함께 보내 주세요.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">4</span>응답·처리 안내</h2>
+      <ul>
+        <li>확인은 보통 <strong>영업일 기준 2~3일 이내</strong>에 합니다. 문의가 많을 때는 조금 늦어질 수 있습니다.</li>
+        <li>모든 제안을 반영할 수는 없으며, 반영 여부와 일정은 사이트 업데이트로 공지합니다.</li>
+        <li>오류 제보는 확인 후 빠르게 수정하고, 계산 기준이 바뀌는 경우 페이지에 반영합니다.</li>
+        <li>회신이 필요한 경우 문의 폼에 남겨 주신 이메일로만 답변드립니다. 이메일 주소는 답변 외 용도로 사용하지 않습니다.</li>
+        <li>욕설·광고성 스팸·반복 문의는 별도 답변 없이 처리될 수 있습니다.</li>
+      </ul>
+      <div class="note">
+        <b>개인정보</b> — 계산기에 입력한 값은 서버로 전송되지 않습니다. 문의 과정에서 받은 개인정보의 수집·이용에 관한 자세한 내용은 <a class="inline" href="../privacy.html">개인정보처리방침</a>을 확인해 주세요.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>본 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 개인별 세무·금융 조건 및 각 사업자 약관에 따라 실제 결과와 다를 수 있습니다. 정확한 확인은 국세청 홈택스 및 해당 금융기관·판매점 안내를 참고하시기 바랍니다.</span>
+    <span><a href="../about/">소개</a> · <a href="../contact/">문의하기</a> · <a href="../privacy.html">개인정보처리방침</a></span>
+  </footer>
+</div>
+</body>
+</html>
